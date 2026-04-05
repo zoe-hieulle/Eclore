@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Éclore">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e07090%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23a78bfa%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%235b9bd4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20d%3D%22M50%20120c30-55%2055-75%2075-75s45%2020%2075%2075%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2255%22%20r%3D%2214%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<title>Éclore — cycle, sport, sommeil, alimentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ede8f0">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--r1:#fdf0f4;--r2:#f2c0d0;--r3:#e8547a;--r4:#c4405f;
+--s1:#eef6fb;--s2:#b8dff0;--s3:#4a9fd4;--s4:#2a7aad;
+--n1:#f2fae6;--n2:#c8e890;--n3:#5a9e0f;--n4:#3d7008;
+--a1:#f2f0ff;--a2:#c8c0ff;--a3:#6c5ce7;--a4:#4a3ab5;
+--sl1:#f0f4ff;--sl2:#bbc8f5;--sl3:#4a6cf7;--sl4:#2a4ab5;
+--header-h:52px;--nav-h:64px;
+--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+--bg-page:#ebe6ef;--ink:#1c1520;
+}
+body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:linear-gradient(165deg,#f0eaf3 0%,#e4dde8 45%,#ddd5e4 100%);min-height:100vh;color:var(--ink);padding-top:calc(var(--header-h) + var(--safe-top));padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 6px)}
+.app-header{position:fixed;top:0;left:0;right:0;z-index:301;display:flex;align-items:center;gap:11px;padding:0 14px;padding-top:var(--safe-top);height:calc(var(--header-h) + var(--safe-top));background:rgba(255,255,255,.72);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 4px 24px rgba(80,60,100,.06)}
+.app-logo{flex-shrink:0;width:36px;height:36px;border-radius:11px;box-shadow:0 2px 10px rgba(180,100,140,.2)}
+.app-brand{display:flex;flex-direction:column;gap:0;line-height:1.15}
+.app-name{font-family:'Fraunces',Georgia,serif;font-size:1.25rem;font-weight:700;letter-spacing:-.02em;background:linear-gradient(120deg,var(--r3),#9b7fd4,var(--s3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.app-tag{font-size:10px;font-weight:600;color:#7a6b82;letter-spacing:.04em}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:300;display:flex;justify-content:space-around;align-items:stretch;gap:2px;padding:6px 8px;padding-bottom:calc(6px + var(--safe-bottom));min-height:calc(var(--nav-h) + var(--safe-bottom));background:rgba(255,255,255,.78);backdrop-filter:saturate(1.15) blur(16px);-webkit-backdrop-filter:saturate(1.15) blur(16px);border-top:1px solid rgba(255,255,255,.85);box-shadow:0 -8px 32px rgba(60,40,80,.08);border-radius:20px 20px 0 0}
+.nb{flex:1;max-width:76px;padding:6px 2px 4px;font-size:9px;font-weight:700;border:none;background:transparent;cursor:pointer;color:#a89bab;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:14px;transition:background .2s,color .2s,transform .15s;letter-spacing:.02em}
+.nb .ni{font-size:20px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.06))}
+.nb:active{transform:scale(.96)}
+.nb.ar{color:var(--r3);background:linear-gradient(180deg,var(--r1),rgba(253,240,244,.5));box-shadow:inset 0 0 0 1.5px rgba(232,84,122,.2)}
+.nb.as{color:var(--s3);background:linear-gradient(180deg,var(--s1),rgba(238,246,251,.5));box-shadow:inset 0 0 0 1.5px rgba(74,159,212,.22)}
+.nb.an{color:var(--n3);background:linear-gradient(180deg,var(--n1),rgba(242,250,230,.5));box-shadow:inset 0 0 0 1.5px rgba(90,158,15,.2)}
+.nb.asl{color:var(--sl3);background:linear-gradient(180deg,var(--sl1),rgba(240,244,255,.5));box-shadow:inset 0 0 0 1.5px rgba(74,108,247,.2)}
+.nb.aa{color:var(--a3);background:linear-gradient(180deg,var(--a1),rgba(242,240,255,.5));box-shadow:inset 0 0 0 1.5px rgba(108,92,231,.2)}
+.page{display:none;padding:14px 14px 10px;min-height:calc(100vh - var(--header-h) - var(--nav-h) - var(--safe-top) - var(--safe-bottom) - 12px)}
+.page.active{display:block}
+.pg-r{background:var(--r1)}.pg-s{background:linear-gradient(180deg,#f0f7fc 0%,#e8f4fa 100%)}.pg-n{background:var(--n1)}.pg-sl{background:var(--sl1)}.pg-a{background:var(--a1)}
+.page.pg-s .card.cs{border-color:#cfe8f5;background:#fff}
+.sopk-banner{font-size:11px;line-height:1.45;color:#6b4a5a;background:linear-gradient(135deg,#fff8fb,#f5e8ee);border:1px solid rgba(242,192,208,.85);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 12px rgba(196,64,95,.06)}
+.a-charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.a-charts-grid .card-inner{min-height:140px;position:relative}
+@media(max-width:380px){.a-charts-grid{grid-template-columns:1fr}}
+.card{border-radius:18px;padding:14px 15px;margin-bottom:12px;background:rgba(255,255,255,.92);box-shadow:0 2px 16px rgba(50,35,70,.05),0 0 0 1px rgba(255,255,255,.8) inset}
+.cr{border:1px solid var(--r2)}.cs{border:1px solid var(--s2)}.cn{border:1px solid var(--n2)}.csl{border:1px solid var(--sl2)}.ca{border:1px solid var(--a2)}
+.stl{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:5px}
+.str{color:var(--r4)}.sts{color:var(--s4)}.stn{color:var(--n4)}.stsl{color:var(--sl4)}.sta{color:var(--a4)}
+.score-ring{width:88px;height:88px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:4px solid}
+.score-num{font-size:26px;font-weight:900;line-height:1}
+.score-lbl{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.coach-card{border-radius:13px;padding:11px;margin-bottom:8px;display:flex;gap:9px;align-items:flex-start}
+.mcal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.mcal-nav{background:none;border:none;cursor:pointer;font-size:17px;padding:2px 7px;border-radius:7px;color:#999}
+.mcal-nav:hover{background:rgba(0,0,0,.06)}
+.mcal-title{font-size:13px;font-weight:800}
+.mcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.cdh{text-align:center;font-size:7px;font-weight:800;padding:1px 0;opacity:.45}
+.cd{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-weight:700;cursor:pointer;border-radius:4px;padding:1px 0;min-height:18px;transition:all .12s;line-height:1.1}
+.cd:hover{transform:scale(1.1)}
+.cd-dots{display:flex;justify-content:center;gap:1px;margin-top:1px}
+.cd-dot{width:3px;height:3px;border-radius:50%}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:flex-end;justify-content:center}
+.popup{background:linear-gradient(180deg,#fff 0%,#faf8fc 100%);border-radius:24px 24px 0 0;padding:16px 16px 20px;width:100%;max-width:500px;max-height:88vh;overflow-y:auto;box-shadow:0 -12px 40px rgba(40,25,60,.12)}
+.popup-drag{width:34px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 13px}
+.popup-title{font-size:15px;font-weight:800;margin-bottom:13px;display:flex;justify-content:space-between;align-items:center}
+.popup-close{background:none;border:none;font-size:20px;cursor:pointer;color:#bbb}
+.btn{padding:11px;border-radius:13px;border:none;font-size:13px;font-weight:700;cursor:pointer;width:100%}
+.btn-r{background:var(--r3);color:#fff}.btn-s{background:var(--s3);color:#fff}.btn-n{background:var(--n3);color:#fff}.btn-sl{background:var(--sl3);color:#fff}.btn-a{background:var(--a3);color:#fff}
+.btn-soft-s{background:var(--s1);color:var(--s4);border:1.5px solid var(--s2)}
+.btn-del{background:#fee;color:#c00;border:1.5px solid #fcc;border-radius:9px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer}
+input,select,textarea{width:100%;padding:9px 11px;border-radius:10px;font-size:13px;font-family:inherit;outline:none;transition:border .2s}
+.ir{border:1.5px solid var(--r2);background:#fffafb;color:#7a2540}.ir:focus{border-color:var(--r3)}
+.is{border:1.5px solid var(--s2);background:#f6fbff;color:#1a4a6d}.is:focus{border-color:var(--s3)}
+.in_{border:1.5px solid var(--n2);background:#f8fef2;color:#1e3804}.in_:focus{border-color:var(--n3)}
+.isl{border:1.5px solid var(--sl2);background:#f4f6ff;color:#1a2a6d}.isl:focus{border-color:var(--sl3)}
+.ia{border:1.5px solid var(--a2);background:#f8f7ff;color:#2d2070}.ia:focus{border-color:var(--a3)}
+.tag{padding:5px 10px;border-radius:18px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid transparent;transition:all .15s;display:inline-block}
+.tag-r{background:#fff9fb;color:var(--r4)}.tag-r.sel{background:var(--r3);color:#fff}
+.tag-s{background:var(--s1);color:var(--s4)}.tag-s.sel{background:var(--s3);color:#fff}
+.tag-n{background:var(--n1);color:var(--n4)}.tag-n.sel{background:var(--n3);color:#fff}
+.tag-sl{background:var(--sl1);color:var(--sl4)}.tag-sl.sel{background:var(--sl3);color:#fff}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+/* MOOD */
+.mood-row{display:flex;gap:4px}
+.mood-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:10px;cursor:pointer;border:1.5px solid transparent;background:#fff9fb;transition:all .15s}
+.mood-btn:hover{border-color:var(--r2)}.mood-btn.sel{border-color:var(--r3);background:var(--r1)}
+.mood-f{font-size:18px;line-height:1}.mood-l{font-size:8px;font-weight:700;color:var(--r4)}
+/* SYMPTOMS */
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.sym-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 3px;border-radius:10px;cursor:pointer;border:1.5px solid transparent;background:#fff9fb;transition:all .15s}
+.sym-item:hover{border-color:var(--r2)}.sym-item.sel{border-color:var(--r3);background:var(--r1)}
+.sym-ico{font-size:20px;line-height:1}.sym-lbl{font-size:9px;font-weight:700;color:var(--r4);text-align:center}
+/* HUNGER */
+.hunger-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.h-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 5px;border-radius:12px;cursor:pointer;border:2px solid transparent;background:var(--n1);transition:all .15s}
+.h-item.sel{border-color:var(--n3);background:#d8f0a0}
+.h-ico{font-size:20px}.h-lbl{font-size:8px;font-weight:800;color:var(--n4);text-align:center}
+/* ENVIES */
+.envie-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.e-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 3px;border-radius:10px;cursor:pointer;border:2px solid transparent;background:var(--n1);transition:all .15s}
+.e-item.sel{border-color:var(--n3);background:#d8f0a0}
+.e-ico{font-size:18px}.e-lbl{font-size:8px;font-weight:700;color:var(--n4);text-align:center}
+/* STARS */
+.star-row{display:flex;gap:6px;margin:4px 0}
+.star{font-size:22px;cursor:pointer;opacity:.25;transition:opacity .15s}
+.star.lit{opacity:1}
+/* FIELD CARDS */
+.field-cards{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}
+.fc{border-radius:13px;padding:11px}
+.fc label{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px}
+.fc input,.fc select{border-radius:9px;padding:7px 9px;font-size:14px;font-weight:700;text-align:center}
+.fc-s{background:var(--s1);border:1px solid var(--s2)}.fc-s label{color:var(--s4)}
+.fc-s input,.fc-s select{border:1.5px solid var(--s2);background:#fff;color:#1a4a6d}
+.fc-sl{background:var(--sl1);border:1px solid var(--sl2)}.fc-sl label{color:var(--sl4)}
+.fc-sl input,.fc-sl select{border:1.5px solid var(--sl2);background:#fff;color:var(--sl4)}
+.minkm-disp{border-radius:9px;padding:7px;font-size:15px;font-weight:800;text-align:center;background:#fff;border:1.5px solid var(--s2);color:var(--s3)}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
+.metric-box{border-radius:11px;padding:9px;text-align:center}
+.metric-val{font-size:19px;font-weight:800}.metric-lbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:2px;opacity:.7}
+.ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ins-card{border-radius:13px;padding:11px;position:relative;overflow:hidden}
+.ins-card::after{content:'';position:absolute;bottom:0;right:0;width:0;height:0;border-style:solid;border-width:0 0 14px 14px;border-color:transparent transparent rgba(0,0,0,.06) transparent}
+.ch-legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700}
+.leg-sq{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.dl-legend{display:flex;flex-direction:column;gap:5px}
+.dl-item{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600}
+.dl-sq{width:8px;height:8px;border-radius:2px}
+/* Nutrition donut + legend (no overflow) */
+.nutr-donut-wrap{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:6px 0 2px}
+@media(min-width:400px){
+  .nutr-donut-wrap{flex-direction:row;align-items:center;gap:16px}
+}
+.nutr-donut-canvas-wrap{position:relative;width:min(148px,42vw);height:min(148px,42vw);min-width:120px;min-height:120px;max-width:160px;max-height:160px;margin:0 auto;flex-shrink:0}
+@media(min-width:400px){
+  .nutr-donut-canvas-wrap{margin:0}
+}
+.nutr-donut-canvas-wrap canvas{max-width:100%!important;max-height:100%!important}
+.nutr-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:18%}
+.nutr-donut-center b{font-size:1.35rem;font-weight:800;color:var(--n4);line-height:1.1}
+.nutr-donut-center span{font-size:8px;font-weight:700;color:#5c7a45;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.nutr-donut-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.nutr-leg-chip{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(242,250,230,.75));border:1px solid rgba(90,158,15,.14);box-shadow:0 2px 10px rgba(61,112,8,.05)}
+.nutr-leg-swatch{width:11px;height:11px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(0,0,0,.12)}
+.nutr-leg-emo{font-size:17px;line-height:1;flex-shrink:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.06))}
+.nutr-leg-main{flex:1;min-width:0}
+.nutr-leg-name{font-size:11px;font-weight:700;color:var(--n4);line-height:1.2;word-wrap:break-word}
+.nutr-leg-sub{font-size:9px;font-weight:600;color:#6a8555;margin-top:2px;opacity:.9}
+.nutr-leg-pct{font-size:12px;font-weight:800;color:var(--n3);flex-shrink:0;min-width:2.2em;text-align:right}
+.ex-block{background:var(--s1);border:1.5px solid var(--s2);border-radius:13px;padding:11px;margin-bottom:7px}
+.ex-hdr{font-size:13px;font-weight:800;color:var(--s4);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.ex-sets-hdr{display:grid;grid-template-columns:26px 1fr 1fr 26px;gap:4px;margin-bottom:3px}
+.ex-sets-hdr span{font-size:8px;font-weight:800;text-transform:uppercase;color:#999;text-align:center}
+.ex-set-row{display:grid;grid-template-columns:26px 1fr 1fr 26px;gap:4px;margin-bottom:3px;align-items:center}
+.ex-ss-hdr{display:grid;grid-template-columns:26px 1fr 1fr 1fr 1fr 26px;gap:3px;margin-bottom:3px}
+.ex-ss-hdr span{font-size:7px;font-weight:800;text-transform:uppercase;color:#999;text-align:center}
+.ex-ss-row{display:grid;grid-template-columns:26px 1fr 1fr 1fr 1fr 26px;gap:3px;margin-bottom:3px;align-items:center}
+.ex-ss-lbl{font-size:8px;font-weight:800;color:var(--s3);margin:4px 0 2px}
+.btn-ov-del{width:100%;margin-top:10px;padding:9px;border-radius:11px;border:1.5px solid #fcc;background:#fff5f5;color:#c00;font-size:12px;font-weight:700;cursor:pointer}
+.set-num{font-size:9px;font-weight:800;color:var(--s3);background:var(--s1);border-radius:5px;padding:3px;text-align:center}
+.set-inp{border:1.5px solid var(--s2);border-radius:7px;padding:5px;font-size:13px;font-weight:700;text-align:center;background:#fff;color:#1a4a6d;width:100%}
+.badge-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}
+.badge{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 5px;border-radius:11px;min-width:60px;text-align:center}
+.badge.earned{background:#fff9e0;border:2px solid #ffd700}
+.badge.locked{background:#f5f5f5;border:2px solid #eee;opacity:.4;filter:grayscale(1)}
+.badge-ico{font-size:20px}.badge-lbl{font-size:8px;font-weight:800;text-transform:uppercase;color:#b8860b}
+.badge.locked .badge-lbl{color:#aaa}
+.obj-card{background:#fff;border:1.5px solid;border-radius:13px;padding:11px;margin-bottom:8px}
+.obj-prog{height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden;margin-top:6px}
+.obj-fill{height:100%;border-radius:4px;transition:width .5s}
+.tmpl-card{background:#fff;border:1.5px solid var(--s2);border-radius:12px;padding:10px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .15s}
+.tmpl-card:hover{border-color:var(--s3);background:var(--s1)}
+.period-entry{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--r2)}
+.range-wrap{display:flex;align-items:center;gap:7px}
+.range-wrap input[type=range]{flex:1}
+.sport-tab-btn{flex:1;padding:9px 6px;border-radius:11px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all .15s;text-align:center;background:var(--s1);color:var(--s4)}
+.sport-tab-btn.sel{background:var(--s3);color:#fff}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(80px);bottom:calc(var(--nav-h) + var(--safe-bottom) + 14px);background:linear-gradient(135deg,#2d2640,#1a1525);color:#fff;padding:10px 20px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:9999;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="app-header" role="banner">
+  <svg class="app-logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="ecloreGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#e07090"/>
+        <stop offset=".48" stop-color="#a78bfa"/>
+        <stop offset="1" stop-color="#5b9bd4"/>
+      </linearGradient>
+    </defs>
+    <rect width="40" height="40" rx="11" fill="url(#ecloreGrad)"/>
+    <path fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" d="M11 27c3.5-12 6.5-16 9-16s5.5 4 9 16"/>
+    <circle cx="20" cy="11.5" r="3.2" fill="#fff"/>
+  </svg>
+  <div class="app-brand">
+    <span class="app-name">Éclore</span>
+    <span class="app-tag">Cycle · Sport · Repos · Toi</span>
+  </div>
+</header>
+
+<!-- PAGE CYCLE -->
+<div class="page pg-r active" id="page-r">
+  <div class="sopk-banner">Avec un cycle irrégulier (SOPK), les phases «&nbsp;fertile / ovulation&nbsp;» affichées ici sont <strong>indicatives</strong> seulement — elles t’aident à visualiser tes données, pas à prédire l’ovulation. Adapte tout à ton ressenti et aux conseils de ton médecin.</div>
+  <div id="score-banner-r"></div>
+  <div id="coach-cards-r"></div>
+  <div style="background:linear-gradient(135deg,#fce4ec,#f8bbd9);border-radius:16px;padding:13px;margin-bottom:11px;display:flex;align-items:center;gap:10px">
+    <span style="font-size:26px">🌸</span>
+    <div style="flex:1"><div style="font-size:14px;font-weight:800;color:var(--r4)" id="r-bt">—</div><div style="font-size:11px;color:var(--r4);opacity:.75;margin-top:2px" id="r-bs">—</div></div>
+    <div style="background:var(--r3);color:#fff;padding:4px 9px;border-radius:18px;font-size:10px;font-weight:800" id="r-pp">—</div>
+  </div>
+  <div class="card cr">
+    <div class="mcal-hdr"><button class="mcal-nav" onclick="navCal('r',-1)">‹</button><span class="mcal-title" style="color:var(--r4)" id="cal-r-lbl"></span><button class="mcal-nav" onclick="navCal('r',1)">›</button></div>
+    <div class="mcal-grid" id="cal-r-h"></div>
+    <div class="mcal-grid" id="cal-r-b" style="margin-top:2px"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px">
+      <span style="font-size:9px;font-weight:700;color:var(--r4);display:flex;align-items:center;gap:3px"><span style="width:7px;height:7px;border-radius:50%;background:var(--r3);display:inline-block"></span>Règles</span>
+      <span style="font-size:9px;font-weight:700;color:var(--r4);display:flex;align-items:center;gap:3px"><span style="width:7px;height:7px;border-radius:50%;background:#f9a8c9;display:inline-block"></span>Fertile</span>
+      <span style="font-size:9px;font-weight:700;color:var(--r4);display:flex;align-items:center;gap:3px"><span style="width:7px;height:7px;border-radius:50%;background:#c5b3f0;display:inline-block"></span>Ovulation</span>
+    </div>
+  </div>
+  <div class="card cr">
+    <div class="stl str">📋 Aujourd'hui — <span id="today-lbl-r" style="font-weight:400;color:var(--r4)"></span></div>
+    <div id="today-sum-r"></div>
+  </div>
+  <div class="card cr">
+    <div class="stl str">✏️ Saisie symptômes</div>
+    <input type="date" class="ir" id="cycle-date" style="margin-bottom:9px">
+    <div style="margin-bottom:9px">
+      <div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:5px">RÈGLES ?</div>
+      <div style="display:flex;gap:7px">
+        <button id="cp-y" onclick="togglePeriodBtn(true)" style="flex:1;padding:9px;border-radius:11px;border:2px solid var(--r2);font-weight:800;cursor:pointer;background:#fff9fb;color:var(--r4)">Oui</button>
+        <button id="cp-n" onclick="togglePeriodBtn(false)" style="flex:1;padding:9px;border-radius:11px;border:2px solid #eee;font-weight:800;cursor:pointer;background:#eee;color:#888">Non</button>
+      </div>
+    </div>
+    <div id="flux-wrap" style="display:none;margin-bottom:9px">
+      <div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:5px">FLUX</div>
+      <div class="tag-row" id="flux-tags">
+        <span class="tag tag-r" onclick="selTG(this,'flux-tags')">Spotting</span>
+        <span class="tag tag-r sel" onclick="selTG(this,'flux-tags')">Léger</span>
+        <span class="tag tag-r" onclick="selTG(this,'flux-tags')">Moyen</span>
+        <span class="tag tag-r" onclick="selTG(this,'flux-tags')">Abondant</span>
+      </div>
+    </div>
+    <div style="margin-bottom:9px">
+      <div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:5px">PERTES HORS RÈGLES</div>
+      <div class="tag-row" id="pertes-tags">
+        <span class="tag tag-r sel" onclick="selTG(this,'pertes-tags')">Aucune</span>
+        <span class="tag tag-r" onclick="selTG(this,'pertes-tags')">Spotting</span>
+        <span class="tag tag-r" onclick="selTG(this,'pertes-tags')">Pertes blanches</span>
+        <span class="tag tag-r" onclick="selTG(this,'pertes-tags')">Sang</span>
+      </div>
+    </div>
+    <div style="margin-bottom:9px">
+      <div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:4px">DOULEUR · <span id="pd-v">0</span>/10</div>
+      <div class="range-wrap"><span style="font-size:10px;color:var(--r4)">0</span><input type="range" min="0" max="10" step="1" value="0" id="pd-r" oninput="document.getElementById('pd-v').textContent=this.value" style="accent-color:var(--r3)"><span style="font-size:10px;color:var(--r4)">10</span></div>
+    </div>
+    <div style="margin-bottom:9px">
+      <div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:4px">ÉNERGIE · <span id="energy-v">5</span>/10</div>
+      <div class="range-wrap"><input type="range" min="0" max="10" step="1" value="5" id="energy-r" oninput="document.getElementById('energy-v').textContent=this.value" style="accent-color:#ff8f00;width:100%"></div>
+    </div>
+    <div style="margin-bottom:9px">
+      <div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:6px">HUMEUR</div>
+      <div class="mood-row" id="mood-main"></div>
+    </div>
+    <div style="margin-bottom:11px">
+      <div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:6px">SYMPTÔMES</div>
+      <div class="sym-grid" id="sym-main"></div>
+    </div>
+    <button class="btn btn-r" onclick="saveCycleMain()">Enregistrer</button>
+  </div>
+  <div class="card cr">
+    <div class="stl str">📊 Stats cycle</div>
+    <div class="metric-row">
+      <div class="metric-box" style="background:var(--r1)"><div class="metric-val" style="color:var(--r3)" id="stat-len">—</div><div class="metric-lbl" style="color:var(--r4)">Cycle moy.</div></div>
+      <div class="metric-box" style="background:var(--r1)"><div class="metric-val" style="color:var(--r3)" id="stat-bleed">—</div><div class="metric-lbl" style="color:var(--r4)">Règles moy.</div></div>
+      <div class="metric-box" style="background:var(--r1)"><div class="metric-val" style="color:#9b59b6" id="stat-ov">—</div><div class="metric-lbl" style="color:var(--r4)">Ovul. ~</div></div>
+    </div>
+    <p style="font-size:9px;color:#999;margin-top:8px;line-height:1.35">Basé sur tes périodes enregistrées (ovulation = repère indicatif ≈ milieu du cycle).</p>
+  </div>
+  <div class="card cr">
+    <div class="stl str">🩸 Mes périodes</div>
+    <div style="font-size:11px;color:var(--r4);background:var(--r1);border-radius:10px;padding:8px;margin-bottom:10px">Clique sur un jour du calendrier, ou ajoute une période manuellement ci-dessous.</div>
+    <div id="period-list"></div>
+    <button class="btn btn-r" style="margin-top:8px" onclick="openAddPeriod()">+ Ajouter une période</button>
+  </div>
+</div>
+
+<!-- PAGE SPORT -->
+<div class="page pg-s" id="page-s">
+  <div class="badge-row" id="badge-row"></div>
+  <div style="display:flex;gap:6px;margin-bottom:11px">
+    <button class="sport-tab-btn sel" id="stb-m" onclick="setSportTab('m',this)">💪 Musculation</button>
+    <button class="sport-tab-btn" id="stb-s" onclick="setSportTab('s',this)">🏅 Sport</button>
+  </div>
+  <div id="sport-m-view">
+    <div class="card cs">
+      <div class="mcal-hdr"><button class="mcal-nav" onclick="navCal('sm',-1)">‹</button><span class="mcal-title" style="color:var(--s4)" id="cal-sm-lbl"></span><button class="mcal-nav" onclick="navCal('sm',1)">›</button></div>
+      <div class="mcal-grid" id="cal-sm-h"></div><div class="mcal-grid" id="cal-sm-b" style="margin-top:2px"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px">
+      <button class="btn btn-s" onclick="openSession()">＋ Séance vierge</button>
+      <button class="btn btn-soft-s" onclick="openTemplates()">📋 Depuis un modèle</button>
+    </div>
+    <p style="font-size:10px;color:#5a8aad;margin:-4px 0 10px;line-height:1.4">Style Hevy&nbsp;: une séance vide à remplir sur place, ou un modèle préenregistré que tu complètes avec tes charges du jour.</p>
+    <div class="card cs">
+      <div class="stl sts">🎓 Conseils charge &amp; reps (science training)</div>
+      <p style="font-size:10px;color:#5a7a9a;line-height:1.45;margin-bottom:10px">Estimation du <strong>1 RM théorique</strong> (formule d’Epley, largement utilisée en pratique). Ce n’est <strong>pas</strong> un test de RM réel : ajuste selon ta technique, la fatigue et la consigne d’échec.</p>
+      <div style="margin-bottom:9px"><div style="font-size:9px;font-weight:800;color:var(--s4);margin-bottom:4px">OBJECTIF D’ENTRAÎNEMENT</div>
+        <select class="is" id="adv-goal" onchange="renderTrainingAdvice()">
+          <option value="hyp">Hypertrophie (volume musculaire)</option>
+          <option value="force">Force maximale</option>
+          <option value="puiss_l">Puissance (lourd — force-vélocité)</option>
+          <option value="expl">Explosivité / vélocité (léger, vitesse max)</option>
+          <option value="endf">Endurance de force</option>
+          <option value="endm">Endurance musculaire</option>
+        </select>
+      </div>
+      <div class="field-cards" style="margin-bottom:9px">
+        <div class="fc fc-s"><label>Charge (kg)</label><input type="number" class="is" id="adv-w" placeholder="60" step="0.5" min="0" oninput="renderTrainingAdvice()"></div>
+        <div class="fc fc-s"><label>Reps (à cette charge)</label><input type="number" class="is" id="adv-r" placeholder="8" step="1" min="1" max="30" oninput="renderTrainingAdvice()"></div>
+      </div>
+      <div id="adv-out" style="font-size:11px;line-height:1.55;color:#1a4a6d;background:var(--s1);border-radius:12px;padding:11px;border:1px solid var(--s2)"></div>
+      <p style="font-size:8px;color:#999;margin-top:8px;line-height:1.35">Références courantes : zones %1RM et plages de reps (NSCA, littérature force — valeurs indicatives, pas médicales).</p>
+    </div>
+    <div class="card cs"><div class="stl sts">🏆 Records</div><div id="pr-list"></div></div>
+    <div class="card cs"><div class="stl sts">📈 Volume</div><div style="position:relative;height:120px"><canvas id="ch-sv"></canvas></div></div>
+  </div>
+  <div id="sport-s-view" style="display:none">
+    <div class="card cs">
+      <div class="mcal-hdr"><button class="mcal-nav" onclick="navCal('ss',-1)">‹</button><span class="mcal-title" style="color:var(--s4)" id="cal-ss-lbl"></span><button class="mcal-nav" onclick="navCal('ss',1)">›</button></div>
+      <div class="mcal-grid" id="cal-ss-h"></div><div class="mcal-grid" id="cal-ss-b" style="margin-top:2px"></div>
+    </div>
+    <div class="card cs">
+      <div class="stl sts">🏅 Activité</div>
+      <div style="margin-bottom:9px"><div style="font-size:9px;font-weight:800;color:var(--s4);margin-bottom:4px">SPORT</div><select class="is" id="sport-sel" onchange="renderSportFields()"><option>Course à pied</option><option>Judo</option><option>STAPS / EPS</option><option>Vélo</option><option>Natation</option><option>HIIT</option><option>Escalade</option><option>Yoga</option><option>Autre</option></select></div>
+      <div id="sport-dyn-fields"></div>
+      <div style="margin-bottom:9px"><div style="font-size:9px;font-weight:800;color:var(--s4);margin-bottom:4px">RPE · <span id="rpe-v">6</span>/10</div><div class="range-wrap"><input type="range" min="1" max="10" step="1" value="6" id="rpe-r" oninput="document.getElementById('rpe-v').textContent=this.value" style="accent-color:var(--s3);width:100%"></div></div>
+      <div style="margin-bottom:9px"><div style="font-size:9px;font-weight:800;color:var(--s4);margin-bottom:4px">FATIGUE NERVEUSE</div><div class="tag-row" id="fnerv-tags"><span class="tag tag-s" onclick="selTG(this,'fnerv-tags')">Fraîche</span><span class="tag tag-s sel" onclick="selTG(this,'fnerv-tags')">Normale</span><span class="tag tag-s" onclick="selTG(this,'fnerv-tags')">Fatiguée</span><span class="tag tag-s" onclick="selTG(this,'fnerv-tags')">Épuisée</span></div></div>
+      <input type="date" class="is" id="sport-date" style="margin-bottom:9px">
+      <button class="btn btn-s" onclick="saveSport()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE NUTRITION -->
+<div class="page pg-n" id="page-n">
+  <div class="sopk-banner" style="background:linear-gradient(135deg,#f4faf0,#eef8e4);border-color:var(--n2);color:#2d5010">Suivi alimentaire bienveillant : l’objectif est d’observer des tendances (faim, envies), pas de te «&nbsp;noter&nbsp;». En cas de trouble du comportement alimentaire, ces données peuvent aussi servir à ton équipe soignante si tu le souhaites.</div>
+  <div class="card cn">
+    <div class="mcal-hdr"><button class="mcal-nav" onclick="navCal('n',-1)">‹</button><span class="mcal-title" style="color:var(--n4)" id="cal-n-lbl"></span><button class="mcal-nav" onclick="navCal('n',1)">›</button></div>
+    <div class="mcal-grid" id="cal-n-h"></div><div class="mcal-grid" id="cal-n-b" style="margin-top:2px"></div>
+  </div>
+  <div class="card cn">
+    <div class="stl stn">✏️ Saisie</div>
+    <input type="date" class="in_" id="nutr-date" style="margin-bottom:9px">
+    <div style="margin-bottom:9px"><div style="font-size:9px;font-weight:800;color:var(--n4);margin-bottom:4px">POIDS (kg)</div><input type="number" class="in_" id="nutr-w" placeholder="62.5" step="0.1"></div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:9px;font-weight:800;color:var(--n4);margin-bottom:6px">FAIM</div>
+      <div class="hunger-grid">
+        <div class="h-item" onclick="selH(this)"><span class="h-ico">😶</span><span class="h-lbl">Pas faim</span></div>
+        <div class="h-item sel" onclick="selH(this)"><span class="h-ico">🍽️</span><span class="h-lbl">Faim normale</span></div>
+        <div class="h-item" onclick="selH(this)"><span class="h-ico">🤤</span><span class="h-lbl">Grosse faim</span></div>
+      </div>
+    </div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:9px;font-weight:800;color:var(--n4);margin-bottom:6px">ENVIES</div>
+      <div class="envie-grid" id="envie-main"></div>
+      <input type="text" class="in_" id="nutr-spec" placeholder="Envie spécifique..." style="margin-top:7px">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">
+      <div><div style="font-size:9px;font-weight:800;color:var(--n3);margin-bottom:3px">🌅 Petit-déjeuner</div><input type="text" class="in_" id="n-bk" placeholder="Flocons avoine..."></div>
+      <div><div style="font-size:9px;font-weight:800;color:var(--n3);margin-bottom:3px">☀️ Déjeuner</div><input type="text" class="in_" id="n-lu" placeholder="Riz, poulet..."></div>
+      <div><div style="font-size:9px;font-weight:800;color:var(--n3);margin-bottom:3px">🌙 Dîner</div><input type="text" class="in_" id="n-di" placeholder="Pâtes, poisson..."></div>
+      <div><div style="font-size:9px;font-weight:800;color:var(--n3);margin-bottom:3px">🍎 Collations</div><input type="text" class="in_" id="n-sn" placeholder="Amandes, yaourt..."></div>
+    </div>
+    <button class="btn btn-n" onclick="saveNutr()">Enregistrer</button>
+  </div>
+  <div class="card cn">
+    <div class="stl stn">📈 Poids 30j</div>
+    <div style="position:relative;height:130px"><canvas id="ch-nw"></canvas></div>
+    <div class="metric-row" style="margin-top:9px;margin-bottom:0">
+      <div class="metric-box" style="background:var(--n1)"><div class="metric-val" style="color:var(--n3)" id="w-c">—</div><div class="metric-lbl" style="color:var(--n4)">Actuel</div></div>
+      <div class="metric-box" style="background:var(--n1)"><div class="metric-val" style="color:var(--n3)" id="w-mn">—</div><div class="metric-lbl" style="color:var(--n4)">Min</div></div>
+      <div class="metric-box" style="background:var(--n1)"><div class="metric-val" style="color:var(--n3)" id="w-mx">—</div><div class="metric-lbl" style="color:var(--n4)">Max</div></div>
+    </div>
+  </div>
+  <div class="card cn">
+    <div class="stl stn">🌈 Faim · répartition</div>
+    <div class="nutr-donut-wrap">
+      <div class="nutr-donut-canvas-wrap">
+        <canvas id="ch-nd"></canvas>
+        <div class="nutr-donut-center" id="nd-center"><b>—</b><span>jours saisis</span></div>
+      </div>
+      <div class="nutr-donut-legend" id="dl-leg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE SOMMEIL -->
+<div class="page pg-sl" id="page-sl">
+  <div id="score-banner-sl"></div>
+  <div class="card csl">
+    <div class="mcal-hdr"><button class="mcal-nav" onclick="navCal('sl',-1)">‹</button><span class="mcal-title" style="color:var(--sl4)" id="cal-sl-lbl"></span><button class="mcal-nav" onclick="navCal('sl',1)">›</button></div>
+    <div class="mcal-grid" id="cal-sl-h"></div><div class="mcal-grid" id="cal-sl-b" style="margin-top:2px"></div>
+  </div>
+  <div class="card csl">
+    <div class="stl stsl">😴 Saisie sommeil</div>
+    <input type="date" class="isl" id="sleep-date" style="margin-bottom:9px">
+    <div class="field-cards">
+      <div class="fc fc-sl"><label>Coucher</label><input type="time" class="isl" id="sl-bed" value="22:30" oninput="calcSleepDur()"></div>
+      <div class="fc fc-sl"><label>Lever</label><input type="time" class="isl" id="sl-wake" value="07:00" oninput="calcSleepDur()"></div>
+      <div class="fc fc-sl"><label>Durée (h)</label><div class="minkm-disp" id="sl-dur" style="border-color:var(--sl2);color:var(--sl3)">8h30</div></div>
+      <div class="fc fc-sl"><label>Réveils</label><input type="number" class="isl" id="sl-wakes" placeholder="0" min="0" style="text-align:center;font-size:14px;font-weight:700"></div>
+    </div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:9px;font-weight:800;color:var(--sl4);margin-bottom:6px">QUALITÉ</div>
+      <div class="star-row" id="sleep-stars"></div>
+      <div style="font-size:11px;color:var(--sl4);margin-top:3px" id="sl-quality-lbl">Bon sommeil (4/5)</div>
+    </div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:9px;font-weight:800;color:var(--sl4);margin-bottom:5px">RESSENTI AU RÉVEIL</div>
+      <div class="tag-row" id="sl-feel-tags">
+        <span class="tag tag-sl" onclick="selTG(this,'sl-feel-tags')">Épuisée</span>
+        <span class="tag tag-sl" onclick="selTG(this,'sl-feel-tags')">Fatiguée</span>
+        <span class="tag tag-sl sel" onclick="selTG(this,'sl-feel-tags')">Correcte</span>
+        <span class="tag tag-sl" onclick="selTG(this,'sl-feel-tags')">Reposée</span>
+        <span class="tag tag-sl" onclick="selTG(this,'sl-feel-tags')">Top forme</span>
+      </div>
+    </div>
+    <button class="btn btn-sl" onclick="saveSleep()">Enregistrer</button>
+  </div>
+  <div class="card csl"><div class="stl stsl">📈 Durée 30j</div><div style="position:relative;height:130px"><canvas id="ch-slw"></canvas></div></div>
+  <div class="card csl"><div class="stl stsl">🔗 Corrélations</div><div id="sleep-corr"></div></div>
+</div>
+
+<!-- PAGE COACH -->
+<div class="page pg-a" id="page-a">
+  <div id="score-banner-a"></div>
+  <div class="card ca"><div class="stl sta">🤖 Coach IA du jour</div><div id="coach-full"></div></div>
+  <div class="card ca">
+    <div class="stl sta" style="justify-content:space-between">🎯 Objectifs <button onclick="openGoals()" style="background:var(--a1);border:1.5px solid var(--a2);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--a4);cursor:pointer">Modifier</button></div>
+    <div id="goals-display"></div>
+  </div>
+  <div class="card ca">
+    <div class="mcal-hdr"><button class="mcal-nav" onclick="navCal('a',-1)">‹</button><span class="mcal-title" style="color:var(--a4)" id="cal-a-lbl"></span><button class="mcal-nav" onclick="navCal('a',1)">›</button></div>
+    <div class="mcal-grid" id="cal-a-h"></div><div class="mcal-grid" id="cal-a-b" style="margin-top:2px"></div>
+  </div>
+  <div class="card ca"><div class="stl sta">⚡ Patterns</div><div class="ins-grid" id="ins-grid"></div></div>
+  <div class="card ca">
+    <div class="stl sta">📊 Graphiques par jour de cycle</div>
+    <div class="a-charts-grid">
+      <div>
+        <div style="font-size:9px;font-weight:800;color:var(--a4);margin-bottom:6px">Performance (volume)</div>
+        <div class="card-inner"><canvas id="ch-ap"></canvas></div>
+      </div>
+      <div>
+        <div style="font-size:9px;font-weight:800;color:var(--a4);margin-bottom:6px">Sommeil</div>
+        <div class="card-inner"><canvas id="ch-slp"></canvas></div>
+      </div>
+      <div>
+        <div style="font-size:9px;font-weight:800;color:var(--a4);margin-bottom:6px">Poids</div>
+        <div class="card-inner"><canvas id="ch-aw"></canvas></div>
+      </div>
+      <div>
+        <div style="font-size:9px;font-weight:800;color:var(--a4);margin-bottom:6px">Humeur</div>
+        <div class="card-inner"><canvas id="ch-am"></canvas></div>
+      </div>
+    </div>
+    <div class="ch-legend" style="margin-top:10px"><span class="leg-item"><span class="leg-sq" style="background:rgba(232,84,122,.7)"></span>Règles J1–5</span><span class="leg-item"><span class="leg-sq" style="background:rgba(33,150,243,.7)"></span>Folliculaire</span><span class="leg-item"><span class="leg-sq" style="background:rgba(156,39,176,.7)"></span>Ovulatoire*</span><span class="leg-item"><span class="leg-sq" style="background:rgba(255,143,0,.7)"></span>Lutéale</span></div>
+    <p style="font-size:9px;color:#888;margin-top:6px">*Ovulation approximative si cycles irréguliers.</p>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Navigation principale">
+  <button class="nb ar" onclick="showPage('r')" id="nb-r"><span class="ni">🌸</span>Cycle</button>
+  <button class="nb" onclick="showPage('s')" id="nb-s"><span class="ni">💙</span>Sport</button>
+  <button class="nb" onclick="showPage('n')" id="nb-n"><span class="ni">🌿</span>Nutrition</button>
+  <button class="nb" onclick="showPage('sl')" id="nb-sl"><span class="ni">😴</span>Sommeil</button>
+  <button class="nb" onclick="showPage('a')" id="nb-a"><span class="ni">💜</span>Coach</button>
+</nav>
+
+<div class="overlay" id="ov" style="display:none" onclick="closeOv(event)"><div class="popup" onclick="event.stopPropagation()"><div class="popup-drag"></div><div class="popup-title" id="ov-title">—<button class="popup-close" onclick="closeOv()">✕</button></div><div id="ov-body"></div></div></div>
+<div class="overlay" id="ov2" style="display:none" onclick="closeOv2(event)"><div class="popup" onclick="event.stopPropagation()"><div class="popup-drag"></div><div class="popup-title" id="ov2-title">—<button class="popup-close" onclick="closeOv2()">✕</button></div><div id="ov2-body"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const today=new Date(),todayStr=today.toISOString().slice(0,10);
+const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const DAYS=['L','M','M','J','V','S','D'];
+
+// ---- DATA DEFINITIONS (no template literals in HTML) ----
+const MOODS=[['😞','Triste'],['😐','Neutre'],['🙂','Bien'],['😊','Bonne'],['😄','Top']];
+const SYMS=[['😴','Fatigue'],['😤','Irritabilité'],['🫃','Ballonnements'],['🎈','Ventre gonflé'],['🤕','Crampes'],['🤯','Migraine'],['😖','Maux de tête'],['🫀','Seins sensibles'],['⚡','Pic d\'énergie'],['🌙','Insomnie'],['🌡️','Bouffées de chaleur'],['💆','Détente'],['🤢','Nausées'],['✨','Peau (acné…)'],['🔙','Mal de dos'],['🍫','Fringale'],['🚽','Constipation'],['💧','Diarrhée'],['😰','Anxiété'],['😔','Moral bas'],['🌀','Vertiges'],['💦','Transpiration'],['🦵','Courbatures'],['🍽️','Petit appétit'],['💞','Libido haute'],['🧊','Libido basse'],['🤧','Rhume / congestion'],['🦷','Mâchoire / tension'],['🩹','Douleur pelvienne'],['📌','Point de côté']];
+const ENVIES=[['🍫','Sucre'],['🧂','Salé'],['🍟','Gras'],['🥦','Légumes'],['🥩','Protéines'],['🫙','Épicé'],['🥤','Liquide'],['🤢','Nausées']];
+
+function buildMoodRow(containerId, selectedMood){
+  const c=document.getElementById(containerId);
+  if(!c)return;
+  c.innerHTML='';
+  MOODS.forEach(([f,l])=>{
+    const d=document.createElement('div');
+    d.className='mood-btn'+(selectedMood===f?' sel':'');
+    d.innerHTML='<span class="mood-f">'+f+'</span><span class="mood-l">'+l+'</span>';
+    d.onclick=function(){c.querySelectorAll('.mood-btn').forEach(m=>m.classList.remove('sel'));this.classList.add('sel');};
+    c.appendChild(d);
+  });
+}
+function buildSymGrid(containerId, selectedSyms){
+  const c=document.getElementById(containerId);
+  if(!c)return;
+  c.innerHTML='';
+  const sel=selectedSyms||'';
+  SYMS.forEach(([ico,lbl])=>{
+    const d=document.createElement('div');
+    d.className='sym-item'+(sel.includes(lbl)?' sel':'');
+    d.innerHTML='<span class="sym-ico">'+ico+'</span><span class="sym-lbl">'+lbl+'</span>';
+    d.onclick=function(){this.classList.toggle('sel');};
+    c.appendChild(d);
+  });
+}
+function buildEnvieGrid(containerId, selectedEnvies){
+  const c=document.getElementById(containerId);
+  if(!c)return;
+  c.innerHTML='';
+  const sel=selectedEnvies||[];
+  ENVIES.forEach(([ico,lbl])=>{
+    const d=document.createElement('div');
+    d.className='e-item'+(sel.includes(lbl)?' sel':'');
+    d.innerHTML='<span class="e-ico">'+ico+'</span><span class="e-lbl">'+lbl+'</span>';
+    d.onclick=function(){this.classList.toggle('sel');};
+    c.appendChild(d);
+  });
+}
+function buildStars(containerId, rating){
+  const c=document.getElementById(containerId);
+  if(!c)return;
+  c.innerHTML='';
+  for(let i=1;i<=5;i++){
+    const s=document.createElement('span');
+    s.className='star'+(i<=rating?' lit':'');
+    s.textContent='⭐';
+    s.onclick=(function(n){return function(){
+      sleepRating=n;
+      document.querySelectorAll('#'+containerId+' .star').forEach((st,j)=>st.classList.toggle('lit',j<n));
+      const labels=['','Très mauvais','Mauvais','Moyen','Bon','Excellent'];
+      const el=document.getElementById('sl-quality-lbl');
+      if(el)el.textContent=labels[n]+' ('+n+'/5)';
+    };})(i);
+    c.appendChild(s);
+  }
+}
+
+// ---- STORAGE ----
+function ls(k,v){if(v===undefined)try{return JSON.parse(localStorage.getItem('cf5_'+k)||'null')}catch{return null}else localStorage.setItem('cf5_'+k,JSON.stringify(v));}
+function lsg(k,d){return ls(k)??d;}
+
+(function purgeDemoDataOnce(){
+  if(ls('noDemo_v6'))return;
+  const keepC=lsg('cycle',{}),keepP=lsg('periods',[]);
+  ls('sport',{});
+  ls('nutr',{});
+  ls('sleep',{});
+  ls('templates',[]);
+  ls('achievements',{prCount:0});
+  ls('cycle',keepC);
+  ls('periods',keepP);
+  try{localStorage.removeItem('cf5_init5b');}catch(e){}
+  ls('noDemo_v6',true);
+}());
+
+let cycleDB=lsg('cycle',{});
+let sportDB=lsg('sport',{});
+let nutrDB=lsg('nutr',{});
+let sleepDB=lsg('sleep',{});
+let periods=lsg('periods',[]);
+let goals=lsg('goals',{weight:60,pr:'Développé couché 70kg',sport:4,cyclelen:28});
+let achievements=lsg('achievements',{prCount:0});
+let templates=lsg('templates',[]);
+let activeSession=null;
+let chartInst={};
+let sleepRating=4;
+let periodActive=false;
+let calStates={r:{y:today.getFullYear(),m:today.getMonth()},sm:{y:today.getFullYear(),m:today.getMonth()},ss:{y:today.getFullYear(),m:today.getMonth()},n:{y:today.getFullYear(),m:today.getMonth()},sl:{y:today.getFullYear(),m:today.getMonth()},a:{y:today.getFullYear(),m:today.getMonth()}};
+
+document.getElementById('cycle-date').value=todayStr;
+document.getElementById('nutr-date').value=todayStr;
+document.getElementById('sport-date').value=todayStr;
+document.getElementById('sleep-date').value=todayStr;
+
+// Build dynamic components (no template literals)
+buildMoodRow('mood-main',null);
+buildSymGrid('sym-main',null);
+buildEnvieGrid('envie-main',[]);
+buildStars('sleep-stars',4);
+renderCycleStats();
+
+function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200);}
+function closeOv(e){if(!e||e.target===document.getElementById('ov'))document.getElementById('ov').style.display='none';}
+function closeOv2(e){if(!e||e.target===document.getElementById('ov2'))document.getElementById('ov2').style.display='none';}
+function selTG(el,gId){const g=document.getElementById(gId)||el.closest('.tag-row');if(!g)return;g.querySelectorAll('.tag').forEach(t=>t.classList.remove('sel'));el.classList.add('sel');}
+function selH(el){document.querySelectorAll('.h-item').forEach(h=>h.classList.remove('sel'));el.classList.add('sel');}
+
+function deleteCycleEntry(ds){
+  if(!cycleDB[ds]){toast('Rien à supprimer pour ce jour');return;}
+  delete cycleDB[ds];ls('cycle',cycleDB);closeOv();renderAllCals();renderTodaySummary();toast('🗑️ Saisie cycle supprimée');
+}
+function deleteSportEntry(ds){
+  if(!sportDB[ds]){toast('Aucune séance à supprimer');return;}
+  delete sportDB[ds];ls('sport',sportDB);closeOv();renderAllCals();renderSportCharts();updatePRList();renderBadges();toast('🗑️ Séance supprimée');
+}
+function deleteNutrEntry(ds){
+  if(!nutrDB[ds]){toast('Rien à supprimer');return;}
+  delete nutrDB[ds];ls('nutr',nutrDB);closeOv();renderAllCals();renderNutrCharts();toast('🗑️ Saisie nutrition supprimée');
+}
+function deleteSleepEntry(ds){
+  if(!sleepDB[ds]){toast('Rien à supprimer');return;}
+  delete sleepDB[ds];ls('sleep',sleepDB);closeOv();renderAllCals();renderSleepCharts();renderSleepCorr();toast('🗑️ Saisie sommeil supprimée');
+}
+
+function normSet(s,mode){
+  const o={kg:+s?.kg||0,reps:+s?.reps||0,sec:+s?.sec||0};
+  if(mode==='time'){if(!o.reps)o.reps=1;if(!o.sec)o.sec=30;}
+  else{if(!o.reps)o.reps=10;}
+  return o;
+}
+function normExBlock(raw){
+  if(!raw)return {type:'single',name:'Exercice',mode:'weight',sets:[normSet({},'weight')]};
+  if(raw.type==='superset'&&raw.a&&raw.b){
+    const ma=raw.a.mode==='time'?'time':'weight',mb=raw.b.mode==='time'?'time':'weight';
+    let sa=(raw.a.sets||[]).map(s=>normSet(s,ma)),sb=(raw.b.sets||[]).map(s=>normSet(s,mb));
+    const n=Math.max(sa.length,sb.length,1);
+    while(sa.length<n)sa.push(ma==='time'?normSet({sec:30,reps:1},'time'):normSet({},'weight'));
+    while(sb.length<n)sb.push(mb==='time'?normSet({sec:30,reps:1},'time'):normSet({},'weight'));
+    return{type:'superset',a:{name:raw.a.name||'Exercice A',mode:ma,sets:sa},b:{name:raw.b.name||'Exercice B',mode:mb,sets:sb}};
+  }
+  if(raw.type==='single'){const m=raw.mode==='time'?'time':'weight';let sets=(raw.sets||[]).map(s=>normSet(s,m));if(!sets.length)sets=[normSet({},m)];return{type:'single',name:raw.name||'Exercice',mode:m,sets};}
+  const sets=(raw.sets||[]).map(s=>normSet(s,'weight'));return{type:'single',name:raw.name||'Exercice',mode:'weight',sets:sets.length?sets:[normSet({},'weight')]};
+}
+function setExMode(ei,m){const ex=activeSession.exercises[ei];if(!ex||ex.type!=='single')return;ex.mode=m==='time'?'time':'weight';ex.sets=ex.sets.map(s=>normSet(s,ex.mode));renderSessionPopup();}
+function setSsMode(ei,side,m){const ex=activeSession.exercises[ei];if(!ex||ex.type!=='superset')return;const S=ex[side];S.mode=m==='time'?'time':'weight';S.sets=S.sets.map(s=>normSet(s,S.mode));renderSessionPopup();}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const cls={r:'ar',s:'as',n:'an',sl:'asl',a:'aa'};
+  document.querySelectorAll('.nb').forEach(b=>b.className='nb');
+  document.getElementById('nb-'+id).classList.add('nb',cls[id]);
+  renderAllCals();
+  if(id==='r'){renderPeriodList();renderTodaySummary();renderScoreBanner('r');renderCoachCards('r');renderCycleStats();}
+  if(id==='s'){renderSportCharts();updatePRList();renderBadges();renderTrainingAdvice();}
+  if(id==='n'){renderNutrCharts();}
+  if(id==='sl'){renderSleepCharts();renderSleepCorr();renderScoreBanner('sl');}
+  if(id==='a'){renderAnalysis();renderScoreBanner('a');renderCoachFull();renderGoals();}
+}
+
+// ---- PERIODS ----
+function isPeriodDay(ds){return periods.some(p=>p.start&&p.end&&ds>=p.start&&ds<=p.end);}
+function getCycleDay(ds){
+  if(!periods.length)return 14;
+  const t=new Date(ds);
+  const sorted=periods.filter(p=>p.start&&new Date(p.start)<=t).sort((a,b)=>b.start.localeCompare(a.start));
+  if(!sorted.length)return 14;
+  return Math.floor((t-new Date(sorted[0].start))/86400000)+1;
+}
+function getPhase(d){
+  const cl=goals.cyclelen||28;
+  if(d<=5)return{name:'Règles',c:'#e8547a',bg:'#fce4ec'};
+  if(d<=Math.round(cl*.46))return{name:'Folliculaire',c:'#2196f3',bg:'#e3f2fd'};
+  if(d<=Math.round(cl*.57))return{name:'Ovulatoire',c:'#9c27b0',bg:'#f3e5f5'};
+  return{name:'Lutéale',c:'#ff8f00',bg:'#fff8e1'};
+}
+function renderPeriodList(){
+  const el=document.getElementById('period-list');
+  if(!el)return;
+  if(!periods.length){el.innerHTML='<p style="font-size:12px;color:#999;padding:6px 0">Aucune période. Ajoute ta première ci-dessous.</p>';renderCycleStats();return;}
+  el.innerHTML=periods.sort((a,b)=>b.start.localeCompare(a.start)).map((p,i)=>{
+    const days=Math.round((new Date(p.end)-new Date(p.start))/86400000)+1;
+    return '<div class="period-entry"><div><div style="font-size:13px;font-weight:700;color:var(--r4)">'+p.start+' → '+p.end+'</div><div style="font-size:11px;color:#999">'+days+' jours · '+( p.flux||'—')+'</div></div><button class="btn-del" onclick="deletePeriod('+i+')">Supprimer</button></div>';
+  }).join('');
+  renderCycleStats();
+}
+function renderCycleStats(){
+  const plen=document.getElementById('stat-len'),pb=document.getElementById('stat-bleed'),pov=document.getElementById('stat-ov');
+  if(!plen)return;
+  if(!periods.length){plen.textContent='—';pb.textContent='—';pov.textContent='—';return;}
+  const sorted=periods.filter(p=>p.start&&p.end).slice().sort((a,b)=>a.start.localeCompare(b.start));
+  if(!sorted.length){plen.textContent='—';pb.textContent='—';pov.textContent='—';return;}
+  const bleedDays=sorted.map(p=>Math.max(1,Math.round((new Date(p.end)-new Date(p.start))/86400000)+1));
+  const avgBleed=(bleedDays.reduce((a,b)=>a+b,0)/bleedDays.length).toFixed(1);
+  const cycles=[];
+  for(let i=1;i<sorted.length;i++){
+    const gap=Math.round((new Date(sorted[i].start)-new Date(sorted[i-1].start))/86400000);
+    if(gap>=20&&gap<=90)cycles.push(gap);
+  }
+  const cl=goals.cyclelen||28;
+  const avgC=cycles.length?(cycles.reduce((a,b)=>a+b,0)/cycles.length):null;
+  plen.textContent=(avgC!=null?Math.round(avgC):cl)+'j';
+  pb.textContent=avgBleed+'j';
+  const ovDay=avgC!=null?Math.max(10,Math.min(Math.round(avgC)-5,Math.round(avgC*0.55))):Math.round(cl*0.52);
+  pov.textContent='J~'+ovDay;
+}
+function deletePeriod(i){periods.splice(i,1);ls('periods',periods);renderPeriodList();renderAllCals();updateBanner();toast('🗑️ Période supprimée');}
+function openAddPeriod(){
+  document.getElementById('ov-title').innerHTML='<span>🩸 Ajouter une période</span><button class="popup-close" onclick="closeOv()">✕</button>';
+  document.getElementById('ov-body').innerHTML='<div style="margin-bottom:10px"><div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:4px">DÉBUT</div><input type="date" class="ir" id="ap-start" value="'+todayStr+'"></div><div style="margin-bottom:10px"><div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:4px">FIN</div><input type="date" class="ir" id="ap-end" value="'+todayStr+'"></div><div style="margin-bottom:12px"><div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:5px">FLUX</div><div class="tag-row" id="ap-flux"><span class="tag tag-r sel" onclick="selTG(this,\'ap-flux\')">Léger</span><span class="tag tag-r" onclick="selTG(this,\'ap-flux\')">Moyen</span><span class="tag tag-r" onclick="selTG(this,\'ap-flux\')">Abondant</span></div></div><button class="btn btn-r" onclick="savePeriod()">Ajouter</button>';
+  document.getElementById('ov').style.display='flex';
+}
+function savePeriod(){
+  const start=document.getElementById('ap-start').value;
+  const end=document.getElementById('ap-end').value;
+  const flux=document.querySelector('#ap-flux .sel')?.textContent||'Moyen';
+  if(!start||!end||start>end){toast('⚠️ Dates invalides');return;}
+  periods.push({start,end,flux});ls('periods',periods);renderPeriodList();renderAllCals();updateBanner();closeOv();toast('🌸 Période ajoutée !');
+}
+
+// ---- CONSEILS MUSCU (1 RM Epley + zones %) ----
+const ADV_ZONES={
+  hyp:{t:'Hypertrophie',p0:.67,p1:.83,reps:'6–12',vol:'3–5 séries',n:'Zone classique volume : proximité de l’échec musculaire (0–3 reps en réserve), repos souvent 1–2 min. Progression = plus de reps puis plus de charge.'},
+  force:{t:'Force maximale',p0:.85,p1:.97,reps:'1–5',vol:'4–6 séries',n:'Charges lourdes, longue récupération (3–5 min). Qualité du mouvement et sécurité avant le chiffre sur la barre.'},
+  puiss_l:{t:'Puissance (lourd / F-V)',p0:.75,p1:.88,reps:'1–3',vol:'3–6 séries',n:'Même barre « lourde » mais intention de monter vite (sans compromettre la forme). Reposer suffisamment entre séries.'},
+  expl:{t:'Explosivité / vélocité',p0:.30,p1:.55,reps:'3–6',vol:'4–8 séries',n:'Charges modérées, vitesse concentrique maximale (arrêt contrôlé si besoin). Utile pour la course de vitesse, sauts, lancers — pas pour gratter du 1 RM chaque semaine.'},
+  endf:{t:'Endurance de force',p0:.55,p1:.70,reps:'12–20',vol:'2–4 séries',n:'Temps sous tension plus long ; repos plus courts (45–90 s). Bon complément en pré-saison ou retour.'},
+  endm:{t:'Endurance musculaire',p0:.40,p1:.55,reps:'15–25+',vol:'2–3 séries',n:'Charges légères, beaucoup de reps ; utile pour le travail local et la résistance.'}
+};
+function epley1RM(w,r){return w*(1+r/30);}
+function renderTrainingAdvice(){
+  const out=document.getElementById('adv-out');
+  if(!out)return;
+  const w=+document.getElementById('adv-w')?.value||0,r=+document.getElementById('adv-r')?.value||0;
+  const g=document.getElementById('adv-goal')?.value||'hyp';
+  const z=ADV_ZONES[g]||ADV_ZONES.hyp;
+  if(w<=0||r<1||r>25){
+    out.innerHTML='<span style="color:#888">Indique une charge (kg) et les répétitions réussies <strong>avec une bonne technique</strong> (1–25) pour estimer ton 1 RM théorique et les charges cibles.</span>';
+    return;
+  }
+  const rm=epley1RM(w,r);
+  const lo=Math.round(rm*z.p0),hi=Math.round(rm*z.p1);
+  const pLo=Math.round(100*z.p0),pHi=Math.round(100*z.p1);
+  out.innerHTML='<div style="font-weight:800;color:var(--s3);margin-bottom:8px;font-size:13px">1 RM estimé (Epley) ≈ '+rm.toFixed(1)+' kg</div>'
+    +'<div style="margin-bottom:6px"><strong>'+z.t+'</strong> — zone courante environ <strong>'+pLo+'–'+pHi+' %</strong> du 1 RM → charge indicative <strong>'+lo+'–'+hi+' kg</strong>.</div>'
+    +'<div style="font-size:10px;margin-bottom:6px;color:#2a5a80"><strong>Répétitions typiques :</strong> '+z.reps+' · <strong>Volume :</strong> '+z.vol+'</div>'
+    +'<div style="font-size:10px;color:#555;line-height:1.5">'+z.n+'</div>';
+}
+
+// ---- CALENDARS ----
+function navCal(p,d){calStates[p].m+=d;if(calStates[p].m<0){calStates[p].m=11;calStates[p].y--;}if(calStates[p].m>11){calStates[p].m=0;calStates[p].y++;}renderCal(p);}
+function renderAllCals(){['r','sm','ss','n','sl','a'].forEach(p=>renderCal(p));}
+function renderCal(p){
+  const {y,m}=calStates[p];
+  const lbl=document.getElementById('cal-'+p+'-lbl'),hEl=document.getElementById('cal-'+p+'-h'),bEl=document.getElementById('cal-'+p+'-b');
+  if(!lbl||!hEl||!bEl)return;
+  lbl.textContent=MONTHS[m]+' '+y;
+  hEl.innerHTML=DAYS.map(d=>'<div class="cdh">'+d+'</div>').join('');
+  const first=new Date(y,m,1),lastDay=new Date(y,m+1,0).getDate(),startDow=(first.getDay()+6)%7;
+  let html='';
+  for(let i=0;i<startDow;i++)html+='<div></div>';
+  for(let d=1;d<=lastDay;d++){
+    const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const isT=ds===todayStr,cd=getCycleDay(ds),isPer=isPeriodDay(ds);
+    const sD=sportDB[ds],nD=nutrDB[ds],slD=sleepDB[ds];
+    let bg='transparent',tc='#666',dots='',brd=isT?'2px solid var(--r3)':'';
+    if(p==='r'){if(isPer){bg='#e8547a';tc='#fff';}else if(cd>=13&&cd<=15){bg='#c5b3f0';tc='#4a3ab5';}else if(cd>=11&&cd<=17){bg='#ffd5e5';tc='#c4405f';}if(cycleDB[ds])dots='<div class="cd-dots"><div class="cd-dot" style="background:#ffc107"></div></div>';}
+    else if(p==='sm'){if(sD?.type==='musculation'){bg='#dbeeff';tc='#1a4a6d';dots='<div class="cd-dots"><div class="cd-dot" style="background:'+(sD.volume>4000?'#ff8f00':'#4a9fd4')+'"></div></div>';}if(isT)brd='2px solid var(--s3)';}
+    else if(p==='ss'){if(sD?.type==='cardio'){bg='#dbeeff';tc='#1a4a6d';dots='<div class="cd-dots"><div class="cd-dot" style="background:#2ecc71"></div></div>';}if(isT)brd='2px solid var(--s3)';}
+    else if(p==='n'){if(nD){bg='#f0f9e0';tc='#3d7008';dots='<div class="cd-dots"><div class="cd-dot" style="background:'+(nD.hunger==='Grosse faim'?'#f9a825':'#5a9e0f')+'"></div></div>';}if(isT)brd='2px solid var(--n3)';}
+    else if(p==='sl'){if(slD){const q=slD.quality||3;bg=q>=4?'#e8f4ff':q>=3?'#fff8e1':'#fce4ec';tc=q>=4?'#2a4ab5':'#666';dots='<div class="cd-dots"><div class="cd-dot" style="background:'+(q>=4?'#4a6cf7':q>=3?'#ffd700':'#e8547a')+'"></div></div>';}if(isT)brd='2px solid var(--sl3)';}
+    else if(p==='a'){if(isPer)bg='#fce4ec';else if(sD)bg='#dbeeff';else if(nD)bg='#f0f9e0';dots='<div class="cd-dots">'+(isPer?'<div class="cd-dot" style="background:#e8547a"></div>':'')+(sD?'<div class="cd-dot" style="background:#4a9fd4"></div>':'')+(nD?'<div class="cd-dot" style="background:#5a9e0f"></div>':'')+'</div>';if(isT)brd='2px solid var(--a3)';}
+    html+='<div class="cd" style="background:'+bg+';color:'+tc+';border:'+brd+'" onclick="calClick(\''+p+'\',\''+ds+'\')">'+d+dots+'</div>';
+  }
+  const used=startDow+lastDay,targetCells=Math.max(35,Math.ceil(used/7)*7);
+  for(let i=0;i<targetCells-used;i++)html+='<div></div>';
+  bEl.innerHTML=html;
+  updateBanner();
+}
+function calClick(p,ds){
+  if(p==='r')openCyclePopup(ds);
+  else if(p==='sm'||p==='ss')openSportPopup(ds);
+  else if(p==='n')openNutrPopup(ds);
+  else if(p==='sl')openSleepPopup(ds);
+  else if(p==='a')openAnaPopup(ds);
+}
+function updateBanner(){
+  const cd=getCycleDay(todayStr),ph=getPhase(cd),cl=goals.cyclelen||28,rem=cl-cd;
+  const bt=document.getElementById('r-bt'),bs=document.getElementById('r-bs'),pp=document.getElementById('r-pp');
+  if(bt)bt.textContent=ph.name+' · Jour '+cd+' du cycle';
+  if(bs)bs.textContent=rem>0?'Prochaines règles dans ~'+rem+' jours':'Règles attendues bientôt';
+  if(pp){pp.textContent=ph.name;pp.style.background=ph.c;}
+}
+
+// ---- SCORE ----
+function calcScore(){
+  const cd=getCycleDay(todayStr),ph=getPhase(cd);
+  const cD=cycleDB[todayStr]||{},sD=sportDB[todayStr],nD=nutrDB[todayStr],slD=sleepDB[todayStr];
+  let score=50;
+  if(ph.name==='Ovulatoire')score+=15;else if(ph.name==='Folliculaire')score+=10;else if(ph.name==='Règles')score-=10;
+  if(cD.energy)score+=((cD.energy-5)*3);
+  if(slD){score+=((slD.quality||3)-3)*5;if(slD.duration>=7&&slD.duration<=9)score+=8;else if(slD.duration<6)score-=10;}
+  if(sD)score+=8;if(nD&&nD.hunger!=='Pas faim')score+=5;
+  const s=Math.max(0,Math.min(100,Math.round(score)));
+  let color='#4caf50',emoji='🟢',label='Journée optimale';
+  if(s<45){color='#f44336';emoji='🔴';label='Récupération recommandée';}
+  else if(s<65){color='#ff9800';emoji='🟡';label='Fatigue modérée';}
+  else if(s<80){color='#8bc34a';emoji='🟢';label='Bonne forme';}
+  return{score:s,color,emoji,label,phase:ph};
+}
+function renderScoreBanner(page){
+  const {score,color,emoji,label,phase}=calcScore();
+  const el=document.getElementById('score-banner-'+page);if(!el)return;
+  el.innerHTML='<div style="background:#fff;border:1.5px solid '+color+'33;border-radius:16px;padding:13px;margin-bottom:11px;display:flex;align-items:center;gap:12px"><div class="score-ring" style="border-color:'+color+'"><span class="score-num" style="color:'+color+'">'+score+'</span><span class="score-lbl" style="color:'+color+'">Score</span></div><div style="flex:1"><div style="font-size:16px;font-weight:900">'+emoji+' '+label+'</div><div style="font-size:11px;color:#888;margin-top:3px">Phase '+phase.name+' · Jour '+getCycleDay(todayStr)+'</div><div style="background:#f5f5f5;border-radius:20px;height:6px;margin-top:7px;overflow:hidden"><div style="height:100%;border-radius:20px;background:'+color+';width:'+score+'%;transition:width .5s"></div></div></div></div>';
+}
+
+// ---- COACH ----
+function getCoachMessages(){
+  const cd=getCycleDay(todayStr),ph=getPhase(cd),cD=cycleDB[todayStr]||{},slD=sleepDB[todayStr],nD=nutrDB[todayStr];
+  const msgs=[];
+  if(ph.name==='Ovulatoire')msgs.push({ico:'🔥',color:'#e8547a',bg:'#fce4ec',title:'Pic d\'énergie possible',body:'Certaines personnes se sentent très en forme en phase ovulatoire — utile pour la charge ou l\'intensité. Avec des cycles irréguliers (SOPK), ce repère reste indicatif : fais toujours passer ton confort et ton médecin avant la perf.'});
+  else if(ph.name==='Folliculaire')msgs.push({ico:'⚡',color:'#2196f3',bg:'#e3f2fd',title:'Énergie montante — entraîne-toi fort',body:'Folliculaire : les œstrogènes montent, la récupération est rapide. Idéal pour des séances intensives et progresser.'});
+  else if(ph.name==='Règles')msgs.push({ico:'💆',color:'#9c27b0',bg:'#f3e5f5',title:'Règles — douceur & récupération',body:'Privilégie yoga, marche légère ou mobilité. Si tu t\'entraînes, réduis l\'intensité de 20-30%.'});
+  else msgs.push({ico:'🧘',color:'#ff8f00',bg:'#fff8e1',title:'Phase lutéale — conserve ton énergie',body:'Fatigue possible. Séances modérées recommandées. Focus sur la technique et la récupération active.'});
+  if(slD&&slD.duration<6)msgs.push({ico:'😴',color:'#4a6cf7',bg:'#eef0ff',title:'Manque de sommeil détecté',body:'Seulement '+slD.duration+'h cette nuit. Réduis l\'intensité aujourd\'hui. Performance réduite de ~15%.'});
+  else if(slD&&slD.quality<=2)msgs.push({ico:'😵',color:'#f44336',bg:'#fce4e4',title:'Qualité sommeil médiocre',body:'Sommeil perturbé. Hydrate-toi, évite la caféine après 14h, préfère une séance légère.'});
+  if(nD?.envies?.includes('Sucre'))msgs.push({ico:'🍫',color:'#ff8f00',bg:'#fff8e1',title:'Fringale sucre → pense magnésium',body:'Fringales sucrées = souvent manque de magnésium. Essaie chocolat noir 70%+, noix, légumineuses.'});
+  if(ph.name==='Règles')msgs.push({ico:'🥩',color:'#e8547a',bg:'#fce4ec',title:'Phase règles → augmenter le fer',body:'Tu perds du fer. Privilégie viande rouge, légumineuses, épinards + vitamine C pour l\'absorption.'});
+  const sug=ph.name==='Ovulatoire'?'Force max ou HIIT':ph.name==='Folliculaire'?'Volume + progression':ph.name==='Règles'?'Yoga / Mobilité / Marche':'Séance modérée — technique';
+  msgs.push({ico:'💪',color:'#4a9fd4',bg:'#e3f2fd',title:'Séance suggérée aujourd\'hui',body:'En '+ph.name.toLowerCase()+' : '+sug+'. Adapte selon ton ressenti.'});
+  return msgs;
+}
+function renderCoachCards(page){
+  const el=document.getElementById('coach-cards-'+page);if(!el)return;
+  el.innerHTML=getCoachMessages().slice(0,2).map(m=>'<div class="coach-card" style="background:'+m.bg+';border-left:3px solid '+m.color+';border-radius:13px;margin-bottom:8px"><span style="font-size:22px;flex-shrink:0">'+m.ico+'</span><div><div style="font-size:12px;font-weight:800;color:'+m.color+';margin-bottom:3px">'+m.title+'</div><div style="font-size:12px;line-height:1.55;color:#555">'+m.body+'</div></div></div>').join('');
+}
+function renderCoachFull(){
+  const el=document.getElementById('coach-full');if(!el)return;
+  el.innerHTML=getCoachMessages().map(m=>'<div class="coach-card" style="background:'+m.bg+';border-left:3px solid '+m.color+';border-radius:13px;margin-bottom:8px"><span style="font-size:22px;flex-shrink:0">'+m.ico+'</span><div><div style="font-size:12px;font-weight:800;color:'+m.color+';margin-bottom:3px">'+m.title+'</div><div style="font-size:12px;line-height:1.55;color:#555">'+m.body+'</div></div></div>').join('');
+}
+
+// ---- CYCLE SAISIE ----
+function togglePeriodBtn(v){
+  periodActive=v;
+  document.getElementById('cp-y').style.cssText='flex:1;padding:9px;border-radius:11px;border:2px solid var(--r2);font-weight:800;cursor:pointer;background:'+(v?'var(--r3)':'#fff9fb')+';color:'+(v?'#fff':'var(--r4)');
+  document.getElementById('cp-n').style.cssText='flex:1;padding:9px;border-radius:11px;border:2px solid #eee;font-weight:800;cursor:pointer;background:'+(v?'#fff9fb':'#eee')+';color:#888';
+  document.getElementById('flux-wrap').style.display=v?'block':'none';
+}
+function saveCycleMain(){
+  const ds=document.getElementById('cycle-date')?.value||todayStr;
+  const pain=+document.getElementById('pd-r')?.value||0;
+  const energy=+document.getElementById('energy-r')?.value||5;
+  const mood=document.querySelector('#mood-main .mood-btn.sel .mood-f')?.textContent||'🙂';
+  const pertes=document.querySelector('#pertes-tags .sel')?.textContent||'Aucune';
+  const syms=[...document.querySelectorAll('#sym-main .sym-item.sel')].map(el=>el.querySelector('.sym-lbl').textContent).join(',');
+  cycleDB[ds]={pain,energy,mood,pertes,symptoms:syms};ls('cycle',cycleDB);
+  if(periodActive&&!isPeriodDay(ds)){periods.push({start:ds,end:ds,flux:document.querySelector('#flux-tags .sel')?.textContent||'Moyen'});ls('periods',periods);}
+  renderAllCals();renderTodaySummary();renderPeriodList();toast('🌸 Enregistré !');
+}
+
+// ---- CYCLE POPUP ----
+function openCyclePopup(ds){
+  const d=cycleDB[ds]||{},cd=getCycleDay(ds),ph=getPhase(cd),isPer=isPeriodDay(ds);
+  document.getElementById('ov-title').innerHTML='<span style="font-size:13px">🌸 '+ds+' <span style="background:'+ph.c+';color:#fff;padding:2px 8px;border-radius:10px;font-size:9px;margin-left:4px">J'+cd+' · '+ph.name+'</span></span><button class="popup-close" onclick="closeOv()">✕</button>';
+  const body=document.getElementById('ov-body');
+  body.innerHTML='<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:5px">RÈGLES CE JOUR ?</div><div style="display:flex;gap:6px"><button id="pp-y" onclick="togglePP(true)" style="flex:1;padding:8px;border-radius:10px;border:2px solid var(--r2);font-weight:800;cursor:pointer;background:'+(isPer?'var(--r3)':'#fff9fb')+';color:'+(isPer?'#fff':'var(--r4)')+'">Oui</button><button id="pp-n" onclick="togglePP(false)" style="flex:1;padding:8px;border-radius:10px;border:2px solid #eee;font-weight:800;cursor:pointer;background:'+(isPer?'#fff9fb':'#eee')+';color:#888">Non</button></div></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:5px">PERTES</div><div class="tag-row" id="pp-pertes"><span class="tag tag-r '+((!d.pertes||d.pertes==='Aucune')?'sel':'')+'" onclick="selTG(this,\'pp-pertes\')">Aucune</span><span class="tag tag-r '+(d.pertes==='Spotting'?'sel':'')+'" onclick="selTG(this,\'pp-pertes\')">Spotting</span><span class="tag tag-r '+(d.pertes==='Pertes blanches'?'sel':'')+'" onclick="selTG(this,\'pp-pertes\')">Pertes blanches</span><span class="tag tag-r '+(d.pertes==='Sang'?'sel':'')+'" onclick="selTG(this,\'pp-pertes\')">Sang</span></div></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:4px">DOULEUR · <span id="ppd-v">'+(d.pain||0)+'</span>/10</div><div class="range-wrap"><input type="range" min="0" max="10" step="1" value="'+(d.pain||0)+'" oninput="document.getElementById(\'ppd-v\').textContent=this.value" style="width:100%;accent-color:var(--r3)" id="ppd-r"></div></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:4px">ÉNERGIE · <span id="ppe-v">'+(d.energy||5)+'</span>/10</div><div class="range-wrap"><input type="range" min="0" max="10" step="1" value="'+(d.energy||5)+'" oninput="document.getElementById(\'ppe-v\').textContent=this.value" style="width:100%;accent-color:#ff8f00" id="ppe-r"></div></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:6px">HUMEUR</div><div class="mood-row" id="pp-mood-row"></div></div>'
+  +'<div style="margin-bottom:10px"><div style="font-size:10px;font-weight:800;color:var(--r4);margin-bottom:6px">SYMPTÔMES</div><div class="sym-grid" id="pp-sym-grid"></div></div>'
+  +'<button class="btn btn-r" onclick="saveCyclePopup(\''+ds+'\')">Enregistrer</button>'
+  +(cycleDB[ds]?'<button type="button" class="btn-ov-del" onclick="if(confirm(\'Supprimer humeur, symptômes et notes cycle pour ce jour ?\'))deleteCycleEntry(\''+ds+'\')">🗑️ Supprimer la saisie cycle</button>':'');
+  buildMoodRow('pp-mood-row', d.mood||null);
+  buildSymGrid('pp-sym-grid', d.symptoms||'');
+  document.getElementById('ov').style.display='flex';
+}
+let ppIsPer=false;
+function togglePP(v){
+  ppIsPer=v;
+  document.getElementById('pp-y').style.cssText='flex:1;padding:8px;border-radius:10px;border:2px solid var(--r2);font-weight:800;cursor:pointer;background:'+(v?'var(--r3)':'#fff9fb')+';color:'+(v?'#fff':'var(--r4)');
+  document.getElementById('pp-n').style.cssText='flex:1;padding:8px;border-radius:10px;border:2px solid #eee;font-weight:800;cursor:pointer;background:'+(v?'#fff9fb':'#eee')+';color:#888';
+}
+function saveCyclePopup(ds){
+  const pain=+document.getElementById('ppd-r')?.value||0;
+  const energy=+document.getElementById('ppe-r')?.value||5;
+  const mood=document.querySelector('#pp-mood-row .mood-btn.sel .mood-f')?.textContent||'🙂';
+  const pertes=document.querySelector('#pp-pertes .sel')?.textContent||'Aucune';
+  const syms=[...document.querySelectorAll('#pp-sym-grid .sym-item.sel')].map(el=>el.querySelector('.sym-lbl').textContent).join(',');
+  cycleDB[ds]={pain,energy,mood,pertes,symptoms:syms};ls('cycle',cycleDB);
+  if(ppIsPer&&!isPeriodDay(ds)){periods.push({start:ds,end:ds,flux:'Moyen'});ls('periods',periods);}
+  renderAllCals();renderTodaySummary();closeOv();toast('🌸 Enregistré !');
+}
+
+// ---- TODAY SUMMARY ----
+function renderTodaySummary(){
+  document.getElementById('today-lbl-r').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(today);
+  const cD=cycleDB[todayStr],sD=sportDB[todayStr],nD=nutrDB[todayStr],slD=sleepDB[todayStr];
+  const cd=getCycleDay(todayStr),ph=getPhase(cd);
+  const items=[
+    {bg:ph.bg,bc:ph.c,ico:cD?.mood||'🙂',title:'Humeur',val:cD?cD.mood:'À remplir',action:!cD?"openCyclePopup('"+todayStr+"')":null},
+    {bg:'#eef0ff',bc:'#4a6cf7',ico:'😴',title:'Sommeil',val:slD?slD.duration+'h · '+('⭐'.repeat(slD.quality||3)):'À remplir',action:!slD?"showPage('sl')":null},
+    {bg:'#dbeeff',bc:'#4a9fd4',ico:'💪',title:'Sport',val:sD?(sD.type==='musculation'?Math.round(sD.volume||0)+' kg':(sD.sport||'Activité')+(sD.rpe?' · RPE '+sD.rpe:'')):'Non fait',action:null},
+    {bg:'#f0f9e0',bc:'#5a9e0f',ico:'🌿',title:'Nutrition',val:nD?nD.hunger:'À remplir',action:!nD?"openNutrPopup('"+todayStr+"')":null},
+  ];
+  let html='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+  items.forEach(it=>{
+    html+='<div style="background:'+it.bg+';border:1.5px solid '+it.bc+'33;border-radius:12px;padding:10px;display:flex;align-items:center;gap:8px;cursor:'+(it.action?'pointer':'default')+'"'+(it.action?' onclick="'+it.action+'"':'')+'>'+
+    '<span style="font-size:20px">'+it.ico+'</span>'+
+    '<div><div style="font-size:10px;font-weight:800;color:'+it.bc+'">'+it.title+'</div><div style="font-size:11px;color:#555;margin-top:1px">'+it.val+'</div>'+(it.action?'<div style="font-size:9px;color:'+it.bc+';font-weight:800;margin-top:2px">Toucher →</div>':'')+'</div></div>';
+  });
+  html+='</div>';
+  document.getElementById('today-sum-r').innerHTML=html;
+}
+
+// ---- SLEEP ----
+function calcSleepDur(){
+  const bed=document.getElementById('sl-bed')?.value,wake=document.getElementById('sl-wake')?.value;
+  if(!bed||!wake)return 8;
+  let bm=parseInt(bed.split(':')[0])*60+parseInt(bed.split(':')[1]);
+  let wm=parseInt(wake.split(':')[0])*60+parseInt(wake.split(':')[1]);
+  let diff=wm-bm;if(diff<0)diff+=1440;
+  const h=Math.floor(diff/60),mn=diff%60;
+  const el=document.getElementById('sl-dur');
+  if(el)el.textContent=h+'h'+(mn>0?mn+'m':'');
+  return +(h+mn/60).toFixed(1);
+}
+function saveSleep(){
+  const ds=document.getElementById('sleep-date')?.value||todayStr;
+  const dur=calcSleepDur();
+  const wakes=+document.getElementById('sl-wakes')?.value||0;
+  const feel=document.querySelector('#sl-feel-tags .sel')?.textContent||'Correcte';
+  sleepDB[ds]={duration:dur,quality:sleepRating,feel,wakes};ls('sleep',sleepDB);
+  renderAllCals();renderSleepCharts();renderSleepCorr();toast('😴 Sommeil enregistré !');
+}
+function openSleepPopup(ds){
+  const d=sleepDB[ds]||{};
+  document.getElementById('ov-title').innerHTML='<span>😴 Sommeil · '+ds+'</span><button class="popup-close" onclick="closeOv()">✕</button>';
+  document.getElementById('ov-body').innerHTML='<div class="field-cards"><div class="fc fc-sl"><label>Coucher</label><input type="time" class="isl" id="slp-bed" value="'+(d.bed||'22:30')+'"></div><div class="fc fc-sl"><label>Lever</label><input type="time" class="isl" id="slp-wake" value="'+(d.wake||'07:00')+'"></div></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--sl4);margin-bottom:4px">DURÉE (h)</div><input type="number" class="isl" id="slp-dur" value="'+(d.duration||8)+'" step="0.5" min="2" max="14" style="text-align:center;font-size:15px;font-weight:700"></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--sl4);margin-bottom:4px">RÉVEILS</div><input type="number" class="isl" id="slp-wakes" value="'+(d.wakes||0)+'" min="0" style="text-align:center;font-size:15px;font-weight:700"></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--sl4);margin-bottom:5px">QUALITÉ</div><div class="star-row" id="slp-stars-ov"></div></div>'
+  +'<div style="margin-bottom:10px"><div style="font-size:10px;font-weight:800;color:var(--sl4);margin-bottom:5px">RESSENTI</div><div class="tag-row" id="slp-feel-ov">'
+  +['Épuisée','Fatiguée','Correcte','Reposée','Top forme'].map(v=>'<span class="tag tag-sl '+((d.feel||'Correcte')===v?'sel':'')+'" onclick="selTG(this,\'slp-feel-ov\')">'+v+'</span>').join('')
+  +'</div></div>'
+  +'<button class="btn btn-sl" onclick="saveSleepPopup(\''+ds+'\')">Enregistrer</button>'
+  +(sleepDB[ds]?'<button type="button" class="btn-ov-del" onclick="if(confirm(\'Supprimer cette nuit ?\'))deleteSleepEntry(\''+ds+'\')">🗑️ Supprimer la saisie sommeil</button>':'');
+  buildStars('slp-stars-ov', d.quality||4);
+  document.getElementById('ov').style.display='flex';
+}
+function saveSleepPopup(ds){
+  const dur=+document.getElementById('slp-dur')?.value||8;
+  const wakes=+document.getElementById('slp-wakes')?.value||0;
+  const stars=document.querySelectorAll('#slp-stars-ov .star.lit').length||4;
+  const feel=document.querySelector('#slp-feel-ov .sel')?.textContent||'Correcte';
+  sleepDB[ds]={duration:dur,quality:stars,feel,wakes};ls('sleep',sleepDB);
+  renderAllCals();renderSleepCharts();renderSleepCorr();closeOv();toast('😴 Enregistré !');
+}
+function renderSleepCorr(){
+  const days=Object.entries(sleepDB).filter(([,v])=>v.duration).sort(([a],[b])=>a.localeCompare(b)).slice(-30);
+  const avgSl=days.length?(days.reduce((a,[,v])=>a+v.duration,0)/days.length).toFixed(1):0;
+  const avgQ=days.length?(days.reduce((a,[,v])=>a+(v.quality||3),0)/days.length).toFixed(1):0;
+  const short=days.filter(([,v])=>v.duration<6).length;
+  const el=document.getElementById('sleep-corr');if(!el)return;
+  el.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"><div class="metric-box" style="background:var(--sl1)"><div class="metric-val" style="color:var(--sl3)">'+avgSl+'h</div><div class="metric-lbl" style="color:var(--sl4)">Moy. 30j</div></div><div class="metric-box" style="background:var(--sl1)"><div class="metric-val" style="color:var(--sl3)">'+avgQ+'/5</div><div class="metric-lbl" style="color:var(--sl4)">Qualité moy.</div></div></div>'
+  +'<div style="background:var(--sl1);border-radius:12px;padding:10px;font-size:12px;color:#555;line-height:1.7">'
+  +(short>5?'⚠️ <b>'+short+' nuits courtes</b> sur 30j — impact sur performance et humeur.<br>':'')
+  +(+avgQ>=4?'✅ Bonne qualité globale. Continue !<br>':+avgQ<3?'⚠️ Qualité faible — corrélée à une baisse de performance.<br>':'')
+  +(+avgSl>=7?'✅ Durée suffisante (≥7h). Récupération optimale.<br>':'⚠️ Durée insuffisante. Vise 7-9h pour de meilleures performances.<br>')
+  +'💡 Nuits courtes → fringales +40% le lendemain (corrélation observée).</div>';
+}
+
+// ---- SPORT ----
+function setSportTab(t,btn){
+  document.querySelectorAll('.sport-tab-btn').forEach(b=>{b.className='sport-tab-btn';});
+  btn.classList.add('sport-tab-btn','sel');
+  document.getElementById('sport-m-view').style.display=t==='m'?'block':'none';
+  document.getElementById('sport-s-view').style.display=t==='s'?'block':'none';
+  if(t==='s')renderSportFields();
+}
+const RESSENTI_OPTS=['Très dur','Difficile','Correct','Facile','Top'];
+const SF={'Course à pied':[{id:'dur',lbl:'Durée (min)',ph:'45'},{id:'km',lbl:'Km',ph:'5',step:'0.1'},{id:'dn',lbl:'Dénivelé (m)',ph:'50'},{id:'minkm',lbl:'Allure',ro:true}],'Judo':[{id:'dur',lbl:'Durée (min)',ph:'90'},{id:'randoris',lbl:'Randoris',ph:'8'},{id:'theme',lbl:'Thème',sel:['Technique','Randoris','Polyvalent','Compétition','Autre']}],'STAPS / EPS':[{id:'dur',lbl:'Durée (min)',ph:'90'},{id:'stype',lbl:'Type',sel:['Cours magistral','Pratique','Exam','Stage','Autre']},{id:'contenu',lbl:'Contenu / matière',ph:'Bioméca, physiology...',kind:'text'}],'Vélo':[{id:'dur',lbl:'Durée (min)',ph:'60'},{id:'km',lbl:'Km',ph:'30',step:'0.1'},{id:'elev',lbl:'Dénivelé',ph:'200'}],'Natation':[{id:'dur',lbl:'Durée (min)',ph:'45'},{id:'dist',lbl:'Mètres',ph:'1500'},{id:'nage',lbl:'Style',sel:['Crawl','Dos','Brasse','Papillon','Mixte']}],'HIIT':[{id:'dur',lbl:'Durée (min)',ph:'30'},{id:'rounds',lbl:'Rounds',ph:'10'}],'Escalade':[{id:'dur',lbl:'Durée (min)',ph:'90'},{id:'voies',lbl:'Voies',ph:'8'}],'Yoga':[{id:'dur',lbl:'Durée (min)',ph:'60'},{id:'type',lbl:'Style',sel:['Hatha','Vinyasa','Yin','Restoratif']}],'Autre':[{id:'dur',lbl:'Durée (min)',ph:'45'},{id:'desc',lbl:'Description',ph:'Sport...',kind:'text'}]};
+function sportNeedsRessenti(sp){return sp==='Course à pied'||sp==='Judo'||sp==='STAPS / EPS';}
+function renderSportFields(){
+  const sport=document.getElementById('sport-sel')?.value||'Course à pied';
+  const flds=SF[sport]||SF['Autre'];
+  const c=document.getElementById('sport-dyn-fields');if(!c)return;
+  let html='<div class="field-cards">';
+  flds.forEach(f=>{
+    html+='<div class="fc fc-s"><label>'+f.lbl+'</label>';
+    if(f.ro)html+='<div class="minkm-disp" id="sf-'+f.id+'">—</div>';
+    else if(f.sel)html+='<select class="is" id="sf-'+f.id+'">'+f.sel.map(o=>'<option>'+o+'</option>').join('')+'</select>';
+    else html+='<input type="'+(f.kind==='text'||f.id==='desc'||f.id==='contenu'?'text':'number')+'" class="is" id="sf-'+f.id+'" placeholder="'+(f.ph||'')+'"'+(f.step?' step="'+f.step+'"':'')+' style="text-align:center;font-size:14px;font-weight:700"'+(sport==='Course à pied'&&(f.id==='dur'||f.id==='km')?' oninput="calcMinkm()"':'')+'>';
+    html+='</div>';
+  });
+  html+='</div>';
+  if(sportNeedsRessenti(sport)){
+    html+='<div style="margin-bottom:9px"><div style="font-size:9px;font-weight:800;color:var(--s4);margin-bottom:5px">RESSENTI (séance)</div><div class="tag-row" id="sf-ressenti-tags">'+RESSENTI_OPTS.map((v,i)=>'<span class="tag tag-s'+(i===2?' sel':'')+'" onclick="selTG(this,\'sf-ressenti-tags\')">'+v+'</span>').join('')+'</div></div>';
+  }
+  c.innerHTML=html;
+  if(sport==='Course à pied')calcMinkm();
+}
+function calcMinkm(){
+  const dur=parseFloat(document.getElementById('sf-dur')?.value),km=parseFloat(document.getElementById('sf-km')?.value);
+  const el=document.getElementById('sf-minkm');
+  if(el&&dur>0&&km>0){const mpk=dur/km,min=Math.floor(mpk),sec=Math.round((mpk-min)*60);el.textContent=min+"'"+String(sec).padStart(2,'0')+'"';el.style.color='var(--s3)';}
+  else if(el)el.textContent='—';
+}
+renderSportFields();
+function saveSport(){
+  const ds=document.getElementById('sport-date')?.value||todayStr;
+  const sport=document.getElementById('sport-sel')?.value||'';
+  const rpe=+document.getElementById('rpe-r')?.value||6;
+  const fnerv=document.querySelector('#fnerv-tags .sel')?.textContent||'Normale';
+  const data={type:'cardio',sport,rpe,fnerv,session:sport,volume:0};
+  (SF[sport]||SF['Autre']).forEach(f=>{if(!f.ro){const el=document.getElementById('sf-'+f.id);if(el)data[f.id]=el.value;}});
+  if(sportNeedsRessenti(sport))data.ressenti=document.querySelector('#sf-ressenti-tags .sel')?.textContent||'Correct';
+  if(data.dur&&data.km){const mpk=+data.dur/+data.km,min=Math.floor(mpk),sec=Math.round((mpk-min)*60);data.minkm=min+"'"+String(sec).padStart(2,'0')+'"';}
+  sportDB[ds]={...data};ls('sport',sportDB);renderAllCals();toast('🏅 Activité enregistrée !');
+}
+function openSession(){activeSession={name:'Nouvelle séance',date:todayStr,exercises:[]};renderSessionPopup();}
+function openTemplates(){
+  document.getElementById('ov2-title').innerHTML='<span>📋 Séances types</span><button class="popup-close" onclick="closeOv2()">✕</button>';
+  const list=templates.length?templates.map(t=>'<div class="tmpl-card" onclick="startFromTmpl('+t.id+')"><div><div style="font-size:13px;font-weight:800;color:#1a4a6d">'+t.name+'</div><div style="font-size:11px;color:#999">'+(t.exercises?t.exercises.length:0)+' bloc(s)</div></div><span>▶️</span></div>').join(''):'<p style="font-size:13px;color:#999;padding:8px 0">Aucun modèle. Crée-en un avec « Créer un template ».</p>';
+  document.getElementById('ov2-body').innerHTML=list+'<button class="btn btn-s" style="margin-top:9px" onclick="closeOv2();activeSession={name:\'Nouveau template\',date:todayStr,exercises:[],isTmpl:true};renderSessionPopup()">+ Créer un template</button>';
+  document.getElementById('ov2').style.display='flex';
+}
+function startFromTmpl(id){const t=templates.find(x=>x.id===id);if(!t)return;activeSession={name:t.name,date:todayStr,exercises:(t.exercises||[]).map(normExBlock)};closeOv2();renderSessionPopup();}
+function renderSessionPopup(){
+  activeSession.exercises=(activeSession.exercises||[]).map(normExBlock);
+  document.getElementById('ov-title').innerHTML='<input id="ss-nm" value="'+activeSession.name.replace(/"/g,'&quot;')+'" style="border:none;font-size:14px;font-weight:800;background:transparent;color:#222;flex:1;outline:none;min-width:0"><button class="popup-close" onclick="closeOv()">✕</button>';
+  let html='<input type="date" class="is" id="ss-dt" value="'+activeSession.date+'" style="margin-bottom:10px">';
+  activeSession.exercises.forEach((raw,ei)=>{
+    const ex=normExBlock(raw);activeSession.exercises[ei]=ex;
+    if(ex.type==='superset'){
+      html+='<div class="ex-block" style="border-color:#b8c5f0"><div class="ex-hdr"><span style="font-size:11px;font-weight:800;color:var(--s3)">↔️ Superset</span><button type="button" onclick="activeSession.exercises.splice('+ei+',1);renderSessionPopup()" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:15px">✕</button></div>';
+      html+='<div class="ex-ss-lbl">Exercice A</div><input class="is" value="'+(ex.a.name||'').replace(/"/g,'&quot;')+'" onchange="activeSession.exercises['+ei+'].a.name=this.value" style="font-size:12px;font-weight:700;margin-bottom:4px">';
+      html+='<div class="tag-row" style="margin-bottom:6px"><span class="tag tag-s '+(ex.a.mode!=='time'?'sel':'')+'" onclick="setSsMode('+ei+',\'a\',\'weight\')">Charge</span><span class="tag tag-s '+(ex.a.mode==='time'?'sel':'')+'" onclick="setSsMode('+ei+',\'a\',\'time\')">Chrono</span></div>';
+      html+='<div class="ex-ss-lbl">Exercice B</div><input class="is" value="'+(ex.b.name||'').replace(/"/g,'&quot;')+'" onchange="activeSession.exercises['+ei+'].b.name=this.value" style="font-size:12px;font-weight:700;margin-bottom:4px">';
+      html+='<div class="tag-row" style="margin-bottom:8px"><span class="tag tag-s '+(ex.b.mode!=='time'?'sel':'')+'" onclick="setSsMode('+ei+',\'b\',\'weight\')">Charge</span><span class="tag tag-s '+(ex.b.mode==='time'?'sel':'')+'" onclick="setSsMode('+ei+',\'b\',\'time\')">Chrono</span></div>';
+      const ha=ex.a.mode==='time',hb=ex.b.mode==='time';
+      html+='<div class="ex-ss-hdr"><span>#</span><span>'+(ha?'s':'kg')+' A</span><span>R A</span><span>'+(hb?'s':'kg')+' B</span><span>R B</span><span></span></div>';
+      ex.a.sets.forEach((s,si)=>{
+        const sb=ex.b.sets[si]||normSet({},ex.b.mode);
+        if(!ex.b.sets[si])ex.b.sets[si]=sb;
+        html+='<div class="ex-ss-row"><div class="set-num">'+(si+1)+'</div>';
+        if(ha)html+='<input class="set-inp" type="number" value="'+(s.sec||30)+'" min="1" onchange="activeSession.exercises['+ei+'].a.sets['+si+'].sec=+this.value"><input class="set-inp" type="number" value="'+(s.reps||1)+'" min="1" onchange="activeSession.exercises['+ei+'].a.sets['+si+'].reps=+this.value">';
+        else html+='<input class="set-inp" type="number" value="'+(s.kg||0)+'" min="0" step="1" onchange="activeSession.exercises['+ei+'].a.sets['+si+'].kg=+this.value;calcVol()"><input class="set-inp" type="number" value="'+(s.reps||10)+'" min="0" onchange="activeSession.exercises['+ei+'].a.sets['+si+'].reps=+this.value;calcVol()">';
+        if(hb)html+='<input class="set-inp" type="number" value="'+(sb.sec||30)+'" min="1" onchange="activeSession.exercises['+ei+'].b.sets['+si+'].sec=+this.value"><input class="set-inp" type="number" value="'+(sb.reps||1)+'" min="1" onchange="activeSession.exercises['+ei+'].b.sets['+si+'].reps=+this.value">';
+        else html+='<input class="set-inp" type="number" value="'+(sb.kg||0)+'" min="0" step="1" onchange="activeSession.exercises['+ei+'].b.sets['+si+'].kg=+this.value;calcVol()"><input class="set-inp" type="number" value="'+(sb.reps||10)+'" min="0" onchange="activeSession.exercises['+ei+'].b.sets['+si+'].reps=+this.value;calcVol()">';
+        html+='<button type="button" onclick="activeSession.exercises['+ei+'].a.sets.splice('+si+',1);activeSession.exercises['+ei+'].b.sets.splice('+si+',1);renderSessionPopup()" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:13px">✕</button></div>';
+      });
+      html+='<button type="button" onclick="var e=activeSession.exercises['+ei+'];var la=e.a.sets.slice(-1)[0]||normSet({},e.a.mode);var lb=e.b.sets.slice(-1)[0]||normSet({},e.b.mode);e.a.sets.push({kg:la.kg,reps:la.reps,sec:la.sec});e.b.sets.push({kg:lb.kg,reps:lb.reps,sec:lb.sec});renderSessionPopup()" style="background:var(--s1);border:1px solid var(--s2);border-radius:7px;padding:5px;width:100%;cursor:pointer;font-size:11px;font-weight:700;color:var(--s4);margin-top:3px">+ Série au superset</button></div>';
+    }else{
+      const isT=ex.mode==='time';
+      html+='<div class="ex-block"><div class="ex-hdr"><input class="is" value="'+(ex.name||'').replace(/"/g,'&quot;')+'" onchange="activeSession.exercises['+ei+'].name=this.value" style="font-size:12px;font-weight:800;border:none;background:transparent;padding:0;color:var(--s4);outline:none;flex:1"><button type="button" onclick="activeSession.exercises.splice('+ei+',1);renderSessionPopup()" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:15px">✕</button></div>';
+      html+='<div class="tag-row" style="margin-bottom:8px"><span class="tag tag-s '+(!isT?'sel':'')+'" onclick="setExMode('+ei+',\'weight\')">Charge</span><span class="tag tag-s '+(isT?'sel':'')+'" onclick="setExMode('+ei+',\'time\')">Chrono</span></div>';
+      html+='<div class="ex-sets-hdr"><span>#</span><span>'+(isT?'Sec':'kg')+'</span><span>Reps</span><span></span></div>';
+      ex.sets.forEach((s,si)=>{
+        html+='<div class="ex-set-row"><div class="set-num">'+(si+1)+'</div>';
+        if(isT)html+='<input class="set-inp" type="number" value="'+(s.sec||30)+'" min="1" onchange="activeSession.exercises['+ei+'].sets['+si+'].sec=+this.value"><input class="set-inp" type="number" value="'+(s.reps||1)+'" min="1" onchange="activeSession.exercises['+ei+'].sets['+si+'].reps=+this.value">';
+        else html+='<input class="set-inp" type="number" value="'+(s.kg||0)+'" min="0" step="1" onchange="activeSession.exercises['+ei+'].sets['+si+'].kg=+this.value;calcVol()"><input class="set-inp" type="number" value="'+(s.reps||10)+'" min="0" onchange="activeSession.exercises['+ei+'].sets['+si+'].reps=+this.value;calcVol()">';
+        html+='<button type="button" onclick="activeSession.exercises['+ei+'].sets.splice('+si+',1);renderSessionPopup()" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:13px">✕</button></div>';
+      });
+      const last=ex.sets.slice(-1)[0]||normSet({},ex.mode);
+      html+='<button type="button" onclick="activeSession.exercises['+ei+'].sets.push({kg:'+last.kg+',reps:'+last.reps+',sec:'+last.sec+'});renderSessionPopup()" style="background:var(--s1);border:1px solid var(--s2);border-radius:7px;padding:5px;width:100%;cursor:pointer;font-size:11px;font-weight:700;color:var(--s4);margin-top:3px">+ Série</button></div>';
+    }
+  });
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px"><button type="button" onclick="activeSession.exercises.push(normExBlock({type:\'single\',name:\'Exercice\',mode:\'weight\',sets:[{kg:0,reps:10}]}));renderSessionPopup()" class="btn btn-soft-s" style="font-size:11px;padding:9px">+ Exercice</button><button type="button" onclick="activeSession.exercises.push(normExBlock({type:\'superset\',a:{name:\'Ex. A\',mode:\'weight\',sets:[{kg:0,reps:10}]},b:{name:\'Ex. B\',mode:\'weight\',sets:[{kg:0,reps:10}]}}));renderSessionPopup()" class="btn btn-soft-s" style="font-size:11px;padding:9px">+ Superset</button></div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px"><div style="background:var(--s1);border-radius:12px;padding:9px;text-align:center"><div style="font-size:15px;font-weight:800;color:var(--s3)" id="ss-vol">0kg</div><div style="font-size:8px;color:var(--s4);font-weight:700">VOLUME (charge × reps)</div></div><p style="font-size:9px;color:#888;line-height:1.35;margin:0;padding:4px">Chrono = secondes × reps (gainage, etc.). Non compté dans le volume kg.</p></div>';
+  html+='<button class="btn btn-s" onclick="finishSession()">✅ Terminer</button>';
+  document.getElementById('ov-body').innerHTML=html;calcVol();
+  document.getElementById('ov').style.display='flex';
+}
+function maxKgForExerciseName(name,excludeDs){
+  const n=(name||'').trim();if(!n)return 0;
+  let m=0;
+  const scan=(nm,sets,mode)=>{if(mode==='time')return;if((nm||'').trim()!==n)return;(sets||[]).forEach(st=>{m=Math.max(m,+st.kg||0);});};
+  Object.entries(sportDB).forEach(([ds,s])=>{
+    if(ds===excludeDs||s.type!=='musculation')return;
+    (s.exercises||[]).forEach(ex=>{
+      const e=normExBlock(ex);
+      if(e.type==='superset'){scan(e.a.name,e.a.sets,e.a.mode);scan(e.b.name,e.b.sets,e.b.mode);}
+      else scan(e.name,e.sets,e.mode);
+    });
+  });
+  return m;
+}
+function setVolContrib(s,mode){if(mode==='time')return 0;return(+s.kg||0)*(+s.reps||0);}
+function calcVol(){
+  let v=0;
+  (activeSession?.exercises||[]).forEach(raw=>{
+    const ex=normExBlock(raw);
+    if(ex.type==='superset'){ex.a.sets.forEach(s=>v+=setVolContrib(s,ex.a.mode));ex.b.sets.forEach(s=>v+=setVolContrib(s,ex.b.mode));}
+    else ex.sets.forEach(s=>v+=setVolContrib(s,ex.mode));
+  });
+  const el=document.getElementById('ss-vol');if(el)el.textContent=Math.round(v)+'kg';return v;
+}
+function finishSession(){
+  const nm=document.getElementById('ss-nm')?.value||activeSession.name,ds=document.getElementById('ss-dt')?.value||todayStr;
+  activeSession.exercises=(activeSession.exercises||[]).map(normExBlock);
+  const vol=calcVol();
+  activeSession.name=nm;
+  if(activeSession.isTmpl){templates.push({id:Date.now(),name:nm,exercises:JSON.parse(JSON.stringify(activeSession.exercises))});ls('templates',templates);toast('📋 Template sauvegardé !');}
+  else{
+    let newPR=false;
+    activeSession.exercises.forEach(ex=>{
+      const check=(nm,sets,mode)=>{if(mode==='time')return;const prev=maxKgForExerciseName(nm,ds);const arr=(sets||[]).map(s=>+s.kg||0);const cur=arr.length?Math.max.apply(null,arr):0;if(cur>prev&&cur>0)newPR=true;};
+      if(ex.type==='superset'){check(ex.a.name,ex.a.sets,ex.a.mode);check(ex.b.name,ex.b.sets,ex.b.mode);}
+      else check(ex.name,ex.sets,ex.mode);
+    });
+    sportDB[ds]={type:'musculation',volume:vol,session:nm,exercises:JSON.parse(JSON.stringify(activeSession.exercises))};
+    ls('sport',sportDB);
+    if(newPR){achievements=lsg('achievements',{prCount:0})||{};achievements.prCount=(achievements.prCount||0)+1;ls('achievements',achievements);toast('🏆 Nouveau PR sur un exercice !');}
+    else toast('💪 Séance enregistrée !');
+    renderAllCals();renderSportCharts();updatePRList();renderBadges();
+  }
+  closeOv();
+}
+function renderBadges(){
+  achievements=lsg('achievements',{prCount:0})||{};
+  const n=Object.values(sportDB).filter(v=>v.type==='musculation').length,streak=calcStreak();
+  const prEarned=(achievements.prCount||0)>0;
+  const bs=[{ico:'🥇',lbl:'1er',e:n>=1},{ico:'🔥',lbl:'2j affilés',e:streak>=2},{ico:'💪',lbl:'×10',e:n>=10},{ico:'🚀',lbl:'×20',e:n>=20},{ico:'⭐',lbl:'×30',e:n>=30},{ico:'🏅',lbl:'×50',e:n>=50},{ico:'🏆',lbl:'×100',e:n>=100},{ico:'📈',lbl:'PR',e:prEarned}];
+  document.getElementById('badge-row').innerHTML=bs.map(b=>'<div class="badge '+(b.e?'earned':'locked')+'"><span class="badge-ico">'+b.ico+'</span><span class="badge-lbl">'+b.lbl+'</span></div>').join('');
+}
+function calcStreak(){const ds=Object.keys(sportDB).filter(k=>sportDB[k].type==='musculation').sort().reverse();if(!ds.length)return 0;let s=1,i=1;while(i<ds.length){if((new Date(ds[i-1])-new Date(ds[i]))===86400000){s++;i++;}else break;}return s;}
+function updatePRList(){
+  const prs={};
+  const add=(nm,sets,mode)=>{if(mode==='time')return;const key=(nm||'').trim();if(!key)return;const maxKg=Math.max(0,...(sets||[]).map(s=>+s.kg||0));if(maxKg<=0)return;if(!prs[key]||maxKg>prs[key])prs[key]=maxKg;};
+  Object.values(sportDB).forEach(s=>{
+    if(s.type!=='musculation'||!s.exercises)return;
+    s.exercises.forEach(raw=>{const e=normExBlock(raw);if(e.type==='superset'){add(e.a.name,e.a.sets,e.a.mode);add(e.b.name,e.b.sets,e.b.mode);}else add(e.name,e.sets,e.mode);});
+  });
+  document.getElementById('pr-list').innerHTML=Object.entries(prs).slice(0,8).map(([n,k])=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--s2)"><span style="font-size:12px;color:#1a4a6d">'+n+'</span><span style="font-size:13px;font-weight:800;color:var(--s3)">🏆 '+k+'kg</span></div>').join('')||'<p style="font-size:12px;color:#999">Aucun record</p>';
+}
+function openSportPopup(ds){
+  const d=sportDB[ds];
+  let recap='';
+  if(d){
+    recap='<div style="background:var(--s1);border-radius:11px;padding:11px;margin-bottom:10px"><div style="font-size:10px;font-weight:800;color:var(--s4);margin-bottom:4px">ENREGISTRÉ CE JOUR</div><div style="font-size:14px;font-weight:800;color:var(--s4)">'+(d.session||'Séance')+'</div><div style="font-size:12px;color:#888;margin-top:3px">'+(d.type==='musculation'?Math.round(d.volume||0)+' kg (musculation)':(d.sport||'Sport')+' · RPE '+(d.rpe||'—')+(d.ressenti?' · '+d.ressenti:''))+'</div></div>';
+  }else{
+    recap='<p style="color:#999;font-size:13px;margin-bottom:10px">Aucune séance enregistrée pour cette date.</p>';
+  }
+  document.getElementById('ov-title').innerHTML='<span>💪 Sport · '+ds+'</span><button class="popup-close" onclick="closeOv()">✕</button>';
+  document.getElementById('ov-body').innerHTML=recap
+    +'<div style="font-size:10px;font-weight:800;color:var(--s4);margin-bottom:6px">AJOUTER</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">'
+    +'<button type="button" class="btn btn-s" onclick="startMuscFromCal(\''+ds+'\')">🏋️ Musculation</button>'
+    +'<button type="button" class="btn btn-soft-s" onclick="startSportActivityFromCal(\''+ds+'\')">🥋 Judo, course…</button>'
+    +'</div>'
+    +'<p style="font-size:10px;color:#888;line-height:1.4">Choisis musculation (séries / charges) ou une activité (judo, course, STAPS…) selon ce que tu as fait ce jour-là.</p>'
+    +(d?'<button type="button" class="btn-ov-del" onclick="if(confirm(\'Supprimer cette séance / activité ?\'))deleteSportEntry(\''+ds+'\')">🗑️ Supprimer la séance</button>':'');
+  document.getElementById('ov').style.display='flex';
+}
+function startMuscFromCal(ds){
+  closeOv();
+  showPage('s');
+  const bm=document.getElementById('stb-m'),bs=document.getElementById('stb-s');
+  if(bm&&bs)setSportTab('m',bm);
+  activeSession={name:'Séance',date:ds,exercises:[]};
+  renderSessionPopup();
+}
+function startSportActivityFromCal(ds){
+  closeOv();
+  showPage('s');
+  const bm=document.getElementById('stb-m'),bs=document.getElementById('stb-s');
+  if(bm&&bs)setSportTab('s',bs);
+  const dt=document.getElementById('sport-date');
+  if(dt)dt.value=ds;
+  renderSportFields();
+  toast('Renseigne ton sport (judo, course…) puis Enregistrer');
+}
+
+// ---- NUTRITION ----
+function saveNutr(){
+  const ds=document.getElementById('nutr-date')?.value||todayStr;
+  const hunger=document.querySelector('.h-item.sel .h-lbl')?.textContent||'Faim normale';
+  const envies=[...document.querySelectorAll('#envie-main .e-item.sel')].map(el=>el.querySelector('.e-lbl').textContent);
+  nutrDB[ds]={weight:+document.getElementById('nutr-w')?.value||null,hunger,envies,specific:document.getElementById('nutr-spec')?.value,breakfast:document.getElementById('n-bk')?.value,lunch:document.getElementById('n-lu')?.value,dinner:document.getElementById('n-di')?.value,snacks:document.getElementById('n-sn')?.value};
+  ls('nutr',nutrDB);renderAllCals();renderNutrCharts();toast('🌿 Enregistré !');
+}
+function openNutrPopup(ds){
+  const d=nutrDB[ds]||{};
+  document.getElementById('ov-title').innerHTML='<span>🌿 Nutrition · '+ds+'</span><button class="popup-close" onclick="closeOv()">✕</button>';
+  document.getElementById('ov-body').innerHTML='<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--n4);margin-bottom:4px">POIDS (kg)</div><input type="number" class="in_" id="np-w" value="'+(d.weight||'')+'" placeholder="62.5" step="0.1"></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--n4);margin-bottom:5px">FAIM</div><div class="hunger-grid" id="np-h"><div class="h-item '+((d.hunger||'Faim normale')==='Pas faim'?'sel':'')+'" onclick="document.querySelectorAll(\'#np-h .h-item\').forEach(x=>x.classList.remove(\'sel\'));this.classList.add(\'sel\')"><span class="h-ico">😶</span><span class="h-lbl">Pas faim</span></div><div class="h-item '+((d.hunger||'Faim normale')==='Faim normale'?'sel':'')+'" onclick="document.querySelectorAll(\'#np-h .h-item\').forEach(x=>x.classList.remove(\'sel\'));this.classList.add(\'sel\')"><span class="h-ico">🍽️</span><span class="h-lbl">Faim normale</span></div><div class="h-item '+(d.hunger==='Grosse faim'?'sel':'')+'" onclick="document.querySelectorAll(\'#np-h .h-item\').forEach(x=>x.classList.remove(\'sel\'));this.classList.add(\'sel\')"><span class="h-ico">🤤</span><span class="h-lbl">Grosse faim</span></div></div></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--n4);margin-bottom:5px">ENVIES</div><div style="display:flex;flex-wrap:wrap;gap:5px" id="np-env">'
+  +ENVIES.map(([ico,lbl])=>'<span class="tag tag-n '+((d.envies||[]).includes(lbl)?'sel':'')+'" onclick="this.classList.toggle(\'sel\')">'+ico+' '+lbl+'</span>').join('')
+  +'</div></div>'
+  +'<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">'
+  +[['🌅','np-bk','Petit-déj',d.breakfast||''],['☀️','np-lu','Déjeuner',d.lunch||''],['🌙','np-di','Dîner',d.dinner||''],['🍎','np-sn','Collations',d.snacks||'']].map(([ic,id,lbl,val])=>'<div><div style="font-size:9px;font-weight:800;color:var(--n3);margin-bottom:2px">'+ic+' '+lbl+'</div><input type="text" class="in_" id="'+id+'" value="'+val+'" placeholder="'+lbl+'..."></div>').join('')
+  +'</div><button class="btn btn-n" onclick="saveNutrPopup(\''+ds+'\')">Enregistrer</button>'
+  +(nutrDB[ds]?'<button type="button" class="btn-ov-del" onclick="if(confirm(\'Supprimer la saisie alimentation ?\'))deleteNutrEntry(\''+ds+'\')">🗑️ Supprimer la saisie nutrition</button>':'');
+  document.getElementById('ov').style.display='flex';
+}
+function saveNutrPopup(ds){
+  const hunger=document.querySelector('#np-h .h-item.sel .h-lbl')?.textContent||'Faim normale';
+  const envies=[...document.querySelectorAll('#np-env .sel')].map(s=>s.textContent.trim().split(' ').slice(1).join(' '));
+  nutrDB[ds]={weight:+document.getElementById('np-w')?.value||null,hunger,envies,breakfast:document.getElementById('np-bk')?.value,lunch:document.getElementById('np-lu')?.value,dinner:document.getElementById('np-di')?.value,snacks:document.getElementById('np-sn')?.value};
+  ls('nutr',nutrDB);renderAllCals();renderNutrCharts();closeOv();toast('🌿 Enregistré !');
+}
+
+// ---- GOALS ----
+function renderGoals(){
+  const wEntries=Object.values(nutrDB).filter(v=>v.weight).map(v=>v.weight);
+  const wCur=wEntries.length?wEntries[wEntries.length-1]:0;
+  const wPct=goals.weight&&wCur?Math.min(100,Math.max(0,100-Math.round(Math.abs(wCur-goals.weight)/goals.weight*100))):0;
+  const sCount=Object.values(sportDB).filter(v=>v.type==='musculation').length;
+  const sPct=Math.min(100,Math.round(sCount/(goals.sport*4)*100));
+  let maxPR=0;
+  Object.values(sportDB).forEach(s=>{
+    if(s.type!=='musculation'||!s.exercises)return;
+    s.exercises.forEach(raw=>{
+      const e=normExBlock(raw);
+      const take=(nm,sets,mode)=>{if(mode==='time')return;if(!(nm||'').toLowerCase().includes('développé'))return;(sets||[]).forEach(st=>{maxPR=Math.max(maxPR,+st.kg||0);});};
+      if(e.type==='superset'){take(e.a.name,e.a.sets,e.a.mode);take(e.b.name,e.b.sets,e.b.mode);}else take(e.name,e.sets,e.mode);
+    });
+  });
+  const items=[
+    {lbl:'⚖️ Objectif poids',target:goals.weight+'kg',current:wCur?wCur+'kg':'—',pct:wPct,col:'#5a9e0f'},
+    {lbl:'💪 Fréquence sport',target:goals.sport+'×/sem',current:sCount+' séances',pct:sPct,col:'#4a9fd4'},
+    {lbl:'🏋️ PR Développé',target:goals.pr,current:maxPR?maxPR+'kg':'—',pct:maxPR?Math.min(100,Math.round(maxPR/70*100)):0,col:'#e8547a'},
+  ];
+  document.getElementById('goals-display').innerHTML=items.map(p=>'<div class="obj-card" style="border-color:'+p.col+'33"><div style="display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:700;color:'+p.col+'">'+p.lbl+'</span><span style="font-size:11px;color:#888">'+p.current+' / '+p.target+'</span></div><div class="obj-prog"><div class="obj-fill" style="width:'+p.pct+'%;background:'+p.col+'"></div></div><div style="font-size:10px;color:#aaa;margin-top:3px">'+p.pct+'% atteint</div></div>').join('');
+}
+function openGoals(){
+  document.getElementById('ov-title').innerHTML='<span>🎯 Objectifs</span><button class="popup-close" onclick="closeOv()">✕</button>';
+  document.getElementById('ov-body').innerHTML='<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--a4);margin-bottom:4px">POIDS CIBLE (kg)</div><input type="number" class="ia" id="g-w" value="'+(goals.weight||60)+'" step="0.5"></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--a4);margin-bottom:4px">OBJECTIF PR</div><input type="text" class="ia" id="g-pr" value="'+(goals.pr||'')+'"></div>'
+  +'<div style="margin-bottom:9px"><div style="font-size:10px;font-weight:800;color:var(--a4);margin-bottom:4px">FRÉQUENCE SPORT (×/sem)</div><input type="number" class="ia" id="g-sp" value="'+(goals.sport||4)+'" min="1" max="14"></div>'
+  +'<div style="margin-bottom:12px"><div style="font-size:10px;font-weight:800;color:var(--a4);margin-bottom:4px">LONGUEUR DU CYCLE (jours)</div><input type="number" class="ia" id="g-cl" value="'+(goals.cyclelen||28)+'" min="20" max="45"></div>'
+  +'<button class="btn btn-a" onclick="saveGoals()">Enregistrer</button>';
+  document.getElementById('ov').style.display='flex';
+}
+function saveGoals(){
+  goals={weight:+document.getElementById('g-w')?.value||60,pr:document.getElementById('g-pr')?.value||'',sport:+document.getElementById('g-sp')?.value||4,cyclelen:+document.getElementById('g-cl')?.value||28};
+  ls('goals',goals);renderGoals();renderAllCals();closeOv();toast('🎯 Objectifs mis à jour !');
+}
+
+// ---- ANA POPUP ----
+function openAnaPopup(ds){
+  const cd=getCycleDay(ds),ph=getPhase(cd),cD=cycleDB[ds],sD=sportDB[ds],nD=nutrDB[ds],slD=sleepDB[ds];
+  document.getElementById('ov-title').innerHTML='<span style="font-size:13px">'+ds+' <span style="background:'+ph.c+';color:#fff;padding:2px 8px;border-radius:10px;font-size:9px;margin-left:4px">J'+cd+' · '+ph.name+'</span></span><button class="popup-close" onclick="closeOv()">✕</button>';
+  let html='<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px">';
+  html+='<div style="background:#fce4ec;border-radius:11px;padding:9px;text-align:center"><div style="font-size:18px">'+(cD?.mood||'—')+'</div><div style="font-size:8px;font-weight:800;color:#c4405f">HUMEUR</div></div>';
+  html+='<div style="background:#dbeeff;border-radius:11px;padding:9px;text-align:center"><div style="font-size:13px;font-weight:800;color:#2a7aad">'+(sD?Math.round(sD.volume||0)+'kg':'—')+'</div><div style="font-size:8px;font-weight:800;color:#2a7aad">SPORT</div></div>';
+  html+='<div style="background:#f0f9e0;border-radius:11px;padding:9px;text-align:center"><div style="font-size:13px;font-weight:800;color:#3d7008">'+(nD?.weight?nD.weight+'kg':'—')+'</div><div style="font-size:8px;font-weight:800;color:#3d7008">POIDS</div></div>';
+  html+='<div style="background:#eef0ff;border-radius:11px;padding:9px;text-align:center"><div style="font-size:13px;font-weight:800;color:#4a6cf7">'+(slD?slD.duration+'h':'—')+'</div><div style="font-size:8px;font-weight:800;color:#4a6cf7">SOMMEIL</div></div>';
+  html+='</div>';
+  if(cD)html+='<div style="font-size:11px;margin-bottom:6px;background:#fce4ec;padding:8px;border-radius:10px"><b style="color:var(--r4)">Cycle :</b> Douleur '+(cD.pain||0)+'/10 · Énergie '+(cD.energy||'—')+'/10'+(cD.symptoms?' · '+cD.symptoms:'')+'</div>';
+  if(sD)html+='<div style="font-size:11px;margin-bottom:6px;background:#dbeeff;padding:8px;border-radius:10px"><b style="color:var(--s4)">Sport :</b> '+sD.session+(sD.type==='musculation'?' · '+Math.round(sD.volume||0)+' kg':' · '+(sD.sport||'')+(sD.rpe?' · RPE '+sD.rpe:'')+(sD.ressenti?' · '+sD.ressenti:''))+'</div>';
+  if(slD)html+='<div style="font-size:11px;background:#eef0ff;padding:8px;border-radius:10px"><b style="color:#4a6cf7">Sommeil :</b> '+slD.duration+'h · '+'⭐'.repeat(slD.quality||3)+' · '+(slD.wakes||0)+' réveil(s)</div>';
+  if(!cD&&!sD&&!nD&&!slD)html+='<p style="font-size:12px;color:#999">Aucune donnée pour ce jour.</p>';
+  document.getElementById('ov-body').innerHTML=html;
+  document.getElementById('ov').style.display='flex';
+}
+
+// ---- CHARTS ----
+function renderSportCharts(){
+  const entries=Object.entries(sportDB).filter(([,v])=>v.type==='musculation').sort(([a],[b])=>a.localeCompare(b)).slice(-12);
+  if(chartInst.sv){chartInst.sv.destroy();delete chartInst.sv;}
+  chartInst.sv=new Chart(document.getElementById('ch-sv'),{type:'bar',data:{labels:entries.map(([ds])=>ds.slice(5)),datasets:[{data:entries.map(([,s])=>Math.round(s.volume||0)),backgroundColor:'rgba(74,159,212,.7)',borderRadius:7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#2a7aad',font:{size:9}}},y:{ticks:{color:'#2a7aad',callback:v=>v+'kg'},grid:{color:'rgba(74,159,212,.08)'}}}}});
+}
+function renderNutrCharts(){
+  const entries=Object.entries(nutrDB).filter(([,v])=>v.weight).sort(([a],[b])=>a.localeCompare(b)).slice(-30);
+  const wts=entries.map(([,v])=>v.weight);
+  if(wts.length){document.getElementById('w-c').textContent=wts.slice(-1)[0].toFixed(1)+' kg';document.getElementById('w-mn').textContent=Math.min(...wts).toFixed(1)+' kg';document.getElementById('w-mx').textContent=Math.max(...wts).toFixed(1)+' kg';}
+  if(chartInst.nw){chartInst.nw.destroy();delete chartInst.nw;}
+  chartInst.nw=new Chart(document.getElementById('ch-nw'),{type:'line',data:{labels:entries.map(([ds])=>ds.slice(5)),datasets:[{data:wts,borderColor:'#5a9e0f',backgroundColor:'rgba(90,158,15,.1)',tension:.4,fill:true,pointRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#3d7008',font:{size:9}}},y:{ticks:{callback:v=>v+'kg',color:'#3d7008',font:{size:9}},grid:{color:'rgba(90,158,15,.08)'}}}}});
+  const cnts={'Pas faim':0,'Faim normale':0,'Grosse faim':0};
+  Object.values(nutrDB).forEach(n=>{if(n.hunger&&cnts[n.hunger]!==undefined)cnts[n.hunger]++;});
+  const hungerOrder=['Pas faim','Faim normale','Grosse faim'];
+  const hungerStyle=[
+    {fill:'#9dd9f5',edge:'#4a9ec9',emoji:'😶',hint:'Appétit léger'},
+    {fill:'#c8f28a',edge:'#6faf1c',emoji:'🍽️',hint:'Au fil des jours'},
+    {fill:'#ffb4a8',edge:'#e86b5c',emoji:'🤤',hint:'Faim marquée'}
+  ];
+  const cols=hungerStyle.map(h=>h.fill),borderCols=hungerStyle.map(h=>h.edge);
+  const totalH=Object.values(cnts).reduce((a,b)=>a+b,0);
+  const ce=document.getElementById('nd-center');
+  if(ce){ce.innerHTML='<b>'+totalH+'</b><span>jours saisis</span>';}
+  if(chartInst.nd){chartInst.nd.destroy();delete chartInst.nd;}
+  chartInst.nd=new Chart(document.getElementById('ch-nd'),{type:'doughnut',data:{labels:hungerOrder,datasets:[{data:hungerOrder.map(k=>cnts[k]),backgroundColor:cols,borderWidth:2.5,borderColor:borderCols,borderRadius:10,spacing:3,hoverBorderWidth:3,hoverOffset:6}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(40,55,35,.92)',titleFont:{size:11,weight:'600'},bodyFont:{size:12},padding:10,cornerRadius:12}}}});
+  document.getElementById('dl-leg').innerHTML=hungerOrder.map((l,i)=>{
+    const n=cnts[l],pct=totalH?Math.round(n/totalH*100):0;
+    const h=hungerStyle[i];
+    return '<div class="nutr-leg-chip"><span class="nutr-leg-swatch" style="background:'+h.fill+';border:1.5px solid '+h.edge+'"></span><span class="nutr-leg-emo">'+h.emoji+'</span><div class="nutr-leg-main"><div class="nutr-leg-name">'+l+'</div><div class="nutr-leg-sub">'+h.hint+' · '+n+' jour'+(n>1?'s':'')+'</div></div><span class="nutr-leg-pct">'+pct+'%</span></div>';
+  }).join('');
+}
+function renderSleepCharts(){
+  const entries=Object.entries(sleepDB).filter(([,v])=>v.duration).sort(([a],[b])=>a.localeCompare(b)).slice(-30);
+  const cols=entries.map(([,v])=>v.quality>=4?'rgba(74,108,247,.7)':v.quality>=3?'rgba(255,215,0,.8)':'rgba(232,84,122,.7)');
+  if(chartInst.slw){chartInst.slw.destroy();delete chartInst.slw;}
+  chartInst.slw=new Chart(document.getElementById('ch-slw'),{type:'bar',data:{labels:entries.map(([ds])=>ds.slice(5)),datasets:[{data:entries.map(([,v])=>+v.duration.toFixed(1)),backgroundColor:cols,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#2a4ab5',font:{size:9}}},y:{ticks:{callback:v=>v+'h',color:'#2a4ab5',font:{size:9}},grid:{color:'rgba(74,108,247,.08)'}}}}});
+}
+function renderAnalysis(){
+  const dayP=Array.from({length:28},()=>[]),dayW=Array.from({length:28},()=>[]),dayM=Array.from({length:28},()=>[]),daySl=Array.from({length:28},()=>[]);
+  const phF={Règles:0,Folliculaire:0,Ovulatoire:0,Lutéale:0},phP={Règles:[],Folliculaire:[],Ovulatoire:[],Lutéale:[]};
+  const mM={'😞':1,'😐':2,'🙂':3,'😊':4,'😄':5};
+  Object.entries(sportDB).forEach(([ds,s])=>{const cd=getCycleDay(ds),ph=getPhase(cd).name;if(phP[ph])phP[ph].push(s.volume||0);if(cd>=1&&cd<=28)dayP[cd-1].push(s.volume||0);});
+  Object.entries(nutrDB).forEach(([ds,n])=>{const cd=getCycleDay(ds),ph=getPhase(cd).name;if(n.weight&&cd>=1&&cd<=28)dayW[cd-1].push(n.weight);if(n.envies?.includes('Sucre')||n.envies?.includes('Gras'))if(phF[ph]!==undefined)phF[ph]++;});
+  Object.entries(cycleDB).forEach(([ds,c])=>{const cd=getCycleDay(ds);if(cd>=1&&cd<=28&&c.mood)dayM[cd-1].push(mM[c.mood]||3);});
+  Object.entries(sleepDB).forEach(([ds,sl])=>{const cd=getCycleDay(ds);if(cd>=1&&cd<=28&&sl.duration)daySl[cd-1].push(sl.duration);});
+  const avg=arr=>arr.length?(arr.reduce((a,b)=>a+b)/arr.length):null;
+  const avgPh=obj=>Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):0]));
+  const pp=avgPh(phP),maxPh=Object.entries(pp).sort(([,a],[,b])=>b-a)[0]?.[0]||'Folliculaire',minPh=Object.entries(pp).filter(([,v])=>v>0).sort(([,a],[,b])=>a-b)[0]?.[0]||'Règles';
+  const diff=pp[maxPh]>0?Math.round((pp[maxPh]-pp[minPh])/pp[maxPh]*100):0;
+  const cravPh=Object.entries(phF).sort(([,a],[,b])=>b-a)[0]?.[0]||'Lutéale';
+  const avgSlAll=Object.values(sleepDB).filter(v=>v.duration),avgSlDur=avgSlAll.length?(avgSlAll.reduce((a,v)=>a+v.duration,0)/avgSlAll.length).toFixed(1):0;
+  const ins=[
+    {bg:'#fce4ec',bc:'#e8547a',ico:'🔥',title:'+'+diff+'% en '+maxPh,body:'Vol. moy. '+pp[maxPh]+'kg. Ton meilleur moment !'},
+    {bg:'#fff8e1',bc:'#ff8f00',ico:'📉',title:'-'+diff+'% en '+minPh,body:'Réduis l\'intensité pendant cette phase.'},
+    {bg:'#eef0ff',bc:'#4a6cf7',ico:'😴',title:'Sommeil moy. '+avgSlDur+'h',body:+avgSlDur<7?'Attention manque de sommeil récurrent.':'Bonne récupération générale.'},
+    {bg:'#f3e5f5',bc:'#9c27b0',ico:'🍫',title:'Fringales : '+cravPh,body:'Besoin calorique accru. Magnésium & fer à surveiller.'},
+  ];
+  document.getElementById('ins-grid').innerHTML=ins.map(i=>'<div class="ins-card" style="background:'+i.bg+';border-left:4px solid '+i.bc+'"><div style="font-size:18px;margin-bottom:3px">'+i.ico+'</div><div style="font-size:11px;font-weight:800;color:'+i.bc+';margin-bottom:3px">'+i.title+'</div><div style="font-size:10px;color:#555;line-height:1.5">'+i.body+'</div></div>').join('');
+  const labels=Array.from({length:28},(_,i)=>'J'+(i+1));
+  const bgC=labels.map((_,i)=>{const d=i+1;if(d<=5)return 'rgba(232,84,122,.65)';if(d<=13)return 'rgba(33,150,243,.65)';if(d<=16)return 'rgba(156,39,176,.65)';return 'rgba(255,143,0,.65)';});
+  const bdC=labels.map((_,i)=>{const d=i+1;if(d<=5)return '#e8547a';if(d<=13)return '#2196f3';if(d<=16)return '#9c27b0';return '#ff8f00';});
+  const segLineColor=(colors)=>(ctx)=>{
+    try{
+      if(ctx.p0.skip||ctx.p1.skip)return;
+      const i=ctx.p1DataIndex;
+      if(i>=0&&i<colors.length)return colors[i];
+    }catch(e){}
+    return colors[0]||'#888';
+  };
+  const lineByPhase={
+    borderWidth:3,
+    tension:.35,
+    pointRadius:3,
+    pointHoverRadius:5,
+    pointBackgroundColor:bdC,
+    pointBorderColor:bdC,
+    pointBorderWidth:1,
+    segment:{
+      borderColor:segLineColor(bdC),
+      borderWidth:3
+    }
+  };
+  const opts=(yCb)=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#6c5ce7',font:{size:8},maxRotation:0},grid:{display:false}},y:{ticks:{callback:yCb||undefined,color:'#6c5ce7',font:{size:9}},grid:{color:'rgba(108,92,231,.1)'}}}});
+  ['ap','aw','am','slp'].forEach(id=>{if(chartInst[id]){chartInst[id].destroy();delete chartInst[id];}});
+  chartInst.ap=new Chart(document.getElementById('ch-ap'),{type:'bar',data:{labels,datasets:[{data:dayP.map(a=>{const v=avg(a);return v!==null?Math.round(v):null;}),backgroundColor:bgC,borderColor:bdC,borderWidth:1,borderRadius:4}]},options:opts(v=>v?v+'kg':'')});
+  chartInst.aw=new Chart(document.getElementById('ch-aw'),{type:'line',data:{labels,datasets:[{data:dayW.map(a=>{const v=avg(a);return v!==null?+v.toFixed(1):null;}),...lineByPhase,fill:false,spanGaps:true}]},options:opts(v=>v?v.toFixed(1)+'':'')});
+  chartInst.am=new Chart(document.getElementById('ch-am'),{type:'line',data:{labels,datasets:[{data:dayM.map(a=>{const v=avg(a);return v!==null?+v.toFixed(2):null;}),...lineByPhase,fill:false,spanGaps:true,pointRadius:4}]},options:{...opts(),scales:{x:{ticks:{color:'#6c5ce7',font:{size:8},maxRotation:0},grid:{display:false}},y:{min:0,max:5,ticks:{callback:v=>['','😞','😐','🙂','😊','😄'][v]||'',color:'#6c5ce7',font:{size:12}},grid:{color:'rgba(108,92,231,.1)'}}}}});
+  chartInst.slp=new Chart(document.getElementById('ch-slp'),{type:'bar',data:{labels,datasets:[{data:daySl.map(a=>{const v=avg(a);return v!==null?+v.toFixed(1):null;}),backgroundColor:bgC,borderColor:bdC,borderRadius:4}]},options:{...opts(v=>v?v+'h':''),scales:{x:{ticks:{color:'#6c5ce7',font:{size:8},maxRotation:0},grid:{display:false}},y:{ticks:{callback:v=>v?v+'h':'',color:'#4a6cf7',font:{size:9}},grid:{color:'rgba(74,108,247,.1)'}}}}});
+}
+
+// ---- INIT ----
+renderAllCals();
+updateBanner();
+renderTodaySummary();
+renderPeriodList();
+renderBadges();
+updatePRList();
+renderSportFields();
+renderScoreBanner('r');
+renderCoachCards('r');
+renderTrainingAdvice();
+</script>
+</body>
+</html>
